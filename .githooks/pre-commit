@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+set -euo pipefail
+export LC_ALL=C.UTF-8
+
+max=1024
+warn=850
+status=0
+
+mapfile -t files < <(git diff --cached --name-only --diff-filter=ACMR -- '*SKILL.md')
+
+for f in "${files[@]}"; do
+  raw=$(git show ":$f" | awk 'NR==1 && $0=="---" {fm=1; next} fm && $0=="---" {exit} fm && /^description:/ {sub(/^description:[ \t]*/, ""); print; exit}')
+
+  if [[ -z $raw ]]; then
+    echo "error: $f has no description" >&2
+    status=1
+    continue
+  fi
+
+  case $raw in
+    \'*\') desc=${raw:1:-1}; desc=${desc//\'\'/\'} ;;
+    \"*\") desc=${raw:1:-1} ;;
+    \>* | \|*)
+      echo "error: $f uses a block scalar description; keep it on one line" >&2
+      status=1
+      continue
+      ;;
+    *)
+      desc=$raw
+      if [[ $desc == *': '* || $desc == *' #'* ]]; then
+        echo "error: $f description contains ': ' or ' #' unquoted; quote it or reword" >&2
+        status=1
+      fi
+      ;;
+  esac
+
+  len=$(printf '%s' "$desc" | wc -m)
+  if ((len > max)); then
+    echo "error: $f description is $len chars (max $max)" >&2
+    status=1
+  elif ((len > warn)); then
+    echo "warning: $f description is $len chars (warn above $warn, max $max)" >&2
+  fi
+done
+
+exit $status

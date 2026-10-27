@@ -41,6 +41,8 @@ Claude Code discovers every directory under a plugin's `skills/` automatically. 
 6. If the skill adds new domain terms, append them to `keywords` in that plugin's `plugin.json`.
 7. Run `claude plugin validate .` and `claude plugin validate plugins/<plugin-name>`.
 
+After cloning, run `git config core.hooksPath .githooks`. The pre-commit hook rejects a description over 1024 chars or with an unquoted `: `, and warns above 850.
+
 ## Adding a Plugin
 
 1. Create `plugins/<plugin-name>/.claude-plugin/plugin.json` with `name`, `description`, `version`, `author`, `homepage`, `repository`, and `keywords`, copying the shape of an existing plugin.
