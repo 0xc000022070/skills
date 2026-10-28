@@ -63,5 +63,6 @@ If the lines above show raw commands instead of output, run them first.
 
 - Never bypass hooks or signing: no `--no-verify`, `-n`, `--no-gpg-sign`, `-c core.hooksPath=`, or environment variables that switch a hook off.
 - When a hook refuses or undoes a commit because of the message, rewrite the message and commit again.
-- When a hook refuses or undoes a commit because of the staged content, stop. Report the hook output verbatim and the resulting index state; do not edit code to satisfy it.
+- When a hook refuses or undoes a commit because of staged content you introduced, fix that content following the hook's feedback (cut comments, move reasoning to the commit body, split or flatten functions), restage it and commit again.
+- Stop and report the hook output verbatim and the resulting index state only when the rejection concerns content you did not write, or when the fix would change behavior.
 - When signing fails, report the error and stop.
