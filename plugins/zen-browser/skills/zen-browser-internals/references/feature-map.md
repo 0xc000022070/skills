@@ -9,7 +9,7 @@ All under `desktop/src/zen/` in https://github.com/zen-browser/desktop.
 | Folders | `folders/` | `gZenFolders` (ZenFolders.mjs) | `zen.folders.*` |
 | Split view | `split-view/` | `gZenViewSplitter` (ZenViewSplitter.mjs) | `zen.splitView.*` |
 | Live folders (RSS / GitHub) | `live-folders/` | `ZenLiveFoldersManager.sys.mjs`, providers `RssLiveFolder.sys.mjs` / `GithubLiveFolder.sys.mjs` | `zen.live-folders.*` |
-| Keyboard shortcuts | `kbs/` | `ZenKeyboardShortcuts.mjs` (+ `ZenUBGlobalActions.sys.mjs` command id space) | `zen.keyboard.shortcuts.version` |
+| Keyboard shortcuts | `kbs/` | Firefox `CustomKeys` (about:keyboard) + `ZenKeyboardShortcuts.sys.mjs` (about:keyboard categories, legacy migration) | — (store is `customKeys.json`) |
 | Mods (theme store) | `mods/` | `gZenMods` (ZenMods.mjs) + C++ `nsZenModsBackend` | `zen.mods.*`, `zen.themes.disable-all` |
 | Boosts (per-site CSS zaps) | `boosts/` | C++ `nsZenBoostsManager` | `zen.boosts.*` |
 | Space routing (URL → space rules) | `space-routing/` | `ZenSpaceRoutingManager.sys.mjs`, JSONFile `{routes:[...]}` | — |

@@ -8,7 +8,7 @@ Profile dir: Linux `~/.config/zen/<profile>/`, macOS
 | `zen-sessions.jsonlz4` | `desktop/src/zen/sessionstore/ZenSessionManager.sys.mjs` | mozLz4 JSON | `dejsonlz4 f \| jq` |
 | `zen-sessions-backup/` (`clean.jsonlz4`, `zen-sessions-<ts>.jsonlz4`, `recovery.baklz4`) | same module | mozLz4 | same |
 | `zen-live-folders.jsonlz4` | `desktop/src/zen/live-folders/ZenLiveFoldersManager.sys.mjs` (JSONFile lz4) | mozLz4 JSON, flat array | `dejsonlz4 f \| jq` |
-| `zen-keyboard-shortcuts.json` | `desktop/src/zen/kbs/ZenKeyboardShortcuts.mjs` | plain JSON | `jq` |
+| `customKeys.json` | Firefox `CustomKeys.sys.mjs` (about:keyboard), Zen patch `desktop/src/browser/components/customkeys/` | plain JSON | `jq` |
 | `zen-themes.json` | `desktop/src/zen/mods/ZenMods.mjs` (resets to `{}` on corruption) | plain JSON | `jq` |
 | `chrome/zen-themes.css` | generated aggregate, whole-file regen | CSS | text |
 | `chrome/zen-themes/<uuid>/` | mod install (chrome.css, preferences.json, readme.md) | dir | — |
@@ -73,14 +73,17 @@ data:{state:{...}}, dismissedItems:[], tabsState:[]}`.
   (`ZenWindowSync.firstSyncedWindow`) — live folders need window sync
   enabled.
 
-## zen-keyboard-shortcuts.json
+## customKeys.json (Zen >= 1.24b)
 
-`{shortcuts:[{id, key, keycode, group, l10nId, modifiers, action,
-disabled, reserved, internal}]}`. Versioned by pref
-`zen.keyboard.shortcuts.version` against `LATEST_KBS_VERSION` in
-`ZenKeyboardShortcuts.mjs` (19 as of Zen 1.17.x); unknown version → the
-browser resets the file. The `migrate()` ladder in the same file shows
-every historical schema change.
+Object keyed by `<key>` element id, only customized ids present:
+`{"<id>": {modifiers:"alt,control", key:"C"} | {keycode:"VK_F1"} | {}}`.
+`{}` = unbound, `key` uppercase, `modifiers` sorted CSV. No schema
+version. Zen's ids (`zen-*`) live in
+`desktop/src/browser/base/content/zen-keysets.inc.xhtml`, Firefox's are
+`key_*` / `*Kb`. Applied to each new window
+(`CustomKeys.applyToNewWindow`), which also runs
+`ZenKeyboardShortcuts.migrateLegacyShortcuts`: the old versioned
+`zen-keyboard-shortcuts.json` is read once, carried over, then deleted.
 
 ## zen-themes.json
 
