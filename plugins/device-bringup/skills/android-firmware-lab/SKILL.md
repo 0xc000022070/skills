@@ -1,6 +1,6 @@
 ---
 name: android-firmware-lab
-description: Inspect, identify, build, unpack, patch-plan, temporary-boot, debug, and recover Android firmware, kernels, boot images, root solutions, ROMs, recoveries, and device trees. Use for adb/fastboot inventory, boot or init_boot analysis, GKI/KMI compatibility, AVB/vbmeta and A/B reasoning, Magisk/KernelSU/APatch work, kernel or AOSP builds, bootloop diagnosis, TWRP or legacy recovery bring-up, dead recovery touch or USB, custom ROM bring-up, device-specific firmware planning, and recovering a device that reaches no bootloader — SoC download modes, reading a host USB enumeration log, and a device left latched by a crashed flashing tool.
+description: Inspect, build, patch, boot and recover Android firmware — kernels, boot and init_boot images, vbmeta, ROMs, recoveries, device trees and root (Magisk, KernelSU, APatch). Use for adb/fastboot work, GKI/KMI and AVB/A/B questions, kernel or AOSP builds, bootloops, TWRP or custom ROM bring-up, and a bricked device that needs a SoC download mode.
 allowed-tools: Read Grep Glob Bash(adb:*) Bash(file:*) Bash(sha256sum:*) Bash(python3:*)
 metadata:
   author: Luis Quiñones
