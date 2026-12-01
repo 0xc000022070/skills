@@ -1,0 +1,6 @@
+interface:
+  display_name: "Adversarial Tests"
+  short_description: "Write tests that attack a module's implicit assumptions"
+  default_prompt: "Use $adversarial-tests to write adversarial tests for this code."
+policy:
+  allow_implicit_invocation: false

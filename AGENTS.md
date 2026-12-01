@@ -23,7 +23,7 @@ plugins/
 
 Plugins:
 
-- `agent-workflows` — git, agent supervision and orchestration, decision review.
+- `agent-workflows` — git, agent supervision and orchestration, decision review, adversarial tests.
 - `mobile-apps` — Android and React Native app development and QA.
 - `device-bringup` — Android firmware, Mobile NixOS ports, Jetson.
 - `nixos-infra` — NixOS hosts on cloud infrastructure.

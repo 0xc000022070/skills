@@ -1,6 +1,6 @@
 {
   "name": "agent-workflows",
-  "description": "Git commits, adversarial decision review, and supervision and voice control of Herdr coding agents.",
+  "description": "Git commits, adversarial decision review and test writing, and supervision and voice control of Herdr coding agents.",
   "version": "1.0.0",
   "author": {
     "name": "Luis Quiñones",
@@ -21,6 +21,8 @@
     "socratic-debate",
     "decision-review",
     "verification",
+    "adversarial-testing",
+    "sanitizers",
     "voice"
   ]
 }
