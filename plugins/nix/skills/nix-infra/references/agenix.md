@@ -35,7 +35,7 @@ Verify what a file is actually encrypted to before deploying — the recipient
 tags are readable without decrypting:
 
 ```sh
-grep -a '^-> ' secrets/<name>.age      # every line must be ssh-ed25519
+grep -a '^-> ' secrets/<name>.age      # every host recipient is an ssh-* stanza; ignore *-grease
 ```
 
 `age.identityPaths` defaults to `/etc/ssh/ssh_host_rsa_key` and
@@ -44,18 +44,8 @@ host keeps its keys somewhere else.
 
 ## Writing a value non-interactively
 
-`agenix -e` branches on `[ -t 0 ]`:
-
-- **TTY present** — launches `$EDITOR` on a decrypted temp file.
-- **No TTY** — runs `cp /dev/stdin "$FILE"`, and `$EDITOR` is never consulted.
-
-The trap: an `EDITOR=./write-value.sh` shim under automation hits the second
-branch. stdin is empty, so the secret is overwritten with **zero bytes** and
-the command reports success. A second run then prints "wasn't changed,
-skipping re-encryption" — because empty still equals empty — which reads like
-a no-op rather than the data loss it is.
-
-Correct form, always:
+Without a TTY, `agenix -e` reads the value from stdin and ignores `$EDITOR`. An
+EDITOR shim under automation writes an empty secret. Pipe the value:
 
 ```sh
 cd secrets
@@ -68,21 +58,20 @@ password. Note the consequence — `read -r pw` on such a file exits **non-zero
 at EOF**, silently breaking any `cmd && cmd` chain that consumes it. Use
 `pw=$(cat)`.
 
-`agenix` resolves `secrets.nix` **relative to the working directory**. Run it
-from `secrets/`, or it fails with "There is no rule for <file>".
+agenix finds its rules file from the working directory (or `AGENIX_RULES`).
+Run it from `secrets/`, or it fails with "There is no rule for <file>".
 
 Reading a value back:
 
 ```sh
-nix run .#secret                       # fzf picker, value to the clipboard
-nix run .#secret -- --print <query>    # stdout; lands in scrollback
 cd secrets && nix run github:ryantm/agenix -- -d <name>.age
 ```
 
 ## Declarations must match what the host can decrypt
 
-agenix decrypts during **activation**. A declared secret the host is not a
-recipient of fails the whole activation, not merely the unit that wanted it.
+agenix decrypts each secret during **activation**. One the host cannot open is
+skipped with an error in the log; activation goes on, the file is missing and
+its consumer fails later.
 
 So a single shared `modules/secrets.nix` listing production secrets will break
 every non-production rebuild. Split declarations by scope and import only what

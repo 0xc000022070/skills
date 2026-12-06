@@ -1,0 +1,4 @@
+interface:
+  display_name: "Nix Rebuild"
+  short_description: "Deploy a Nix change to a local or remote host and verify it is live"
+  default_prompt: "Use $nix-rebuild to deploy this change and prove it runs."

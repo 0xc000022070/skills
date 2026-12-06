@@ -1,0 +1,4 @@
+interface:
+  display_name: "Nix Triage"
+  short_description: "Find the failing derivation in a Nix error and pick a fix"
+  default_prompt: "Use $nix-triage to diagnose this Nix build failure."

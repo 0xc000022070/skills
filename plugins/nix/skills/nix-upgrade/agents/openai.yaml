@@ -1,0 +1,4 @@
+interface:
+  display_name: "Nix Upgrade"
+  short_description: "Bump nixpkgs, home-manager and nix-darwin, fix breakages, deploy, report"
+  default_prompt: "Use $nix-upgrade to upgrade this flake and deploy it."

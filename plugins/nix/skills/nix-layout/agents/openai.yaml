@@ -1,0 +1,4 @@
+interface:
+  display_name: "Nix Layout"
+  short_description: "Place Nix code by repo layout: split config, dendritic or project flake"
+  default_prompt: "Use $nix-layout to decide where this Nix change goes."

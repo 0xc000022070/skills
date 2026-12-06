@@ -1,0 +1,4 @@
+interface:
+  display_name: "Nix Infra"
+  short_description: "Run NixOS on a VPS or cloud host: install, tofu, agenix, deploys, services"
+  default_prompt: "Use $nix-infra to make this server change, one falsifiable rung at a time."

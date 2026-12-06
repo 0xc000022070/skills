@@ -1,0 +1,4 @@
+interface:
+  display_name: "Nix Patch"
+  short_description: "Patch a nixpkgs package with an intent-named .patch through an overlay"
+  default_prompt: "Use $nix-patch to change how this package behaves."

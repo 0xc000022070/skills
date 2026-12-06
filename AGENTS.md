@@ -26,7 +26,7 @@ Plugins:
 - `agent-workflows` — git, agent supervision and orchestration, decision review, adversarial tests.
 - `mobile-apps` — Android and React Native app development and QA.
 - `device-bringup` — Android firmware, Mobile NixOS ports, Jetson.
-- `nixos-infra` — NixOS hosts on cloud infrastructure.
+- `nix` — Nix layout, patches, rebuilds, triage, upgrades, and NixOS servers.
 - `zen-browser` — Zen Browser internals and its flake.
 
 Claude Code discovers every directory under a plugin's `skills/` automatically. No manifest lists individual skills.

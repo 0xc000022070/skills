@@ -1,0 +1,28 @@
+{
+  "name": "nix",
+  "description": "Nix and NixOS work: where code goes, patching packages, rebuilding hosts, triaging and upgrading flakes, and cloud hosts with OpenTofu and agenix.",
+  "version": "2.0.0",
+  "author": {
+    "name": "Luis Quiñones",
+    "email": "luis@quinones.pro"
+  },
+  "homepage": "https://github.com/0xc000022070/skills",
+  "repository": "https://github.com/0xc000022070/skills",
+  "keywords": [
+    "nix",
+    "nixos",
+    "home-manager",
+    "nix-darwin",
+    "flakes",
+    "flake-parts",
+    "dendritic",
+    "overlays",
+    "patches",
+    "nixos-rebuild",
+    "darwin-rebuild",
+    "opentofu",
+    "aws",
+    "agenix",
+    "secrets"
+  ]
+}
