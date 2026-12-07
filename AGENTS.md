@@ -28,6 +28,7 @@ Plugins:
 - `device-bringup` — Android firmware, Mobile NixOS ports, Jetson.
 - `nix` — Nix layout, patches, rebuilds, triage, upgrades, and NixOS servers.
 - `zen-browser` — Zen Browser internals and its flake.
+- `deps` — dependency cost and upgrades across JS, Rust and Go.
 
 Claude Code discovers every directory under a plugin's `skills/` automatically. No manifest lists individual skills.
 

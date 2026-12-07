@@ -1,0 +1,4 @@
+interface:
+  display_name: "Optimize Deps"
+  short_description: "Measure dependency cost, then prune, swap, re-import or upgrade with before/after numbers"
+  default_prompt: "Use $optimize-deps to shrink and upgrade this project's dependencies."

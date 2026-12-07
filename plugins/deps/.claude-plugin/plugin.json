@@ -1,0 +1,25 @@
+{
+  "name": "deps",
+  "description": "Dependency cost and upgrades across ecosystems: measure what each library costs in the shipped artifact, prune, swap backends, re-import, and bump with before/after numbers.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Luis Quiñones",
+    "email": "luis@quinones.pro"
+  },
+  "homepage": "https://github.com/0xc000022070/skills",
+  "repository": "https://github.com/0xc000022070/skills",
+  "keywords": [
+    "dependencies",
+    "bundle-size",
+    "binary-size",
+    "metro",
+    "expo",
+    "pnpm",
+    "cargo",
+    "cargo-bloat",
+    "go-modules",
+    "supply-chain",
+    "advisories",
+    "upgrades"
+  ]
+}
