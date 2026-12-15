@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cleanup Disk"
+  short_description: "Free disk space safely on Linux, macOS and Nix hosts, and fix what filled it"
+  default_prompt: "Use $cleanup-disk to free space on this machine."

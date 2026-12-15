@@ -29,6 +29,7 @@ Plugins:
 - `nix` — Nix layout, patches, rebuilds, triage, upgrades, and NixOS servers.
 - `zen-browser` — Zen Browser internals and its flake.
 - `deps` — dependency cost and upgrades across JS, Rust and Go.
+- `maintenance` — disk cleanup on Linux, macOS and Nix machines.
 
 Claude Code discovers every directory under a plugin's `skills/` automatically. No manifest lists individual skills.
 
@@ -68,6 +69,7 @@ metadata:
 - `name` — required, kebab-case, matches the directory.
 - `description` — required, <=1024 chars. Lead with what the skill does, then the concrete triggers ("Use when ..."); this text drives auto-invocation.
 - `allowed-tools` — optional, space-separated tools pre-approved without a prompt. Grant only what the skill needs. Omit `Bash` unless the skill must run shell unprompted; scope it (`Bash(npm:*)`) when you do.
+- `argument-hint` — optional, quoted; the arguments shown for the slash command.
 - `disable-model-invocation` — `false` lets Claude auto-invoke on matching work; `true` for run-only-when-asked skills.
 - `metadata` — string→string map. Keep `version` quoted.
 

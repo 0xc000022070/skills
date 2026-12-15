@@ -1,0 +1,24 @@
+{
+  "name": "maintenance",
+  "description": "Upkeep of personal and development machines: find what fills a disk, reclaim it safely on Linux, macOS and Nix hosts, and fix the source.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Luis Quiñones",
+    "email": "luis@quinones.pro"
+  },
+  "homepage": "https://github.com/0xc000022070/skills",
+  "repository": "https://github.com/0xc000022070/skills",
+  "keywords": [
+    "disk-space",
+    "cleanup",
+    "storage",
+    "linux",
+    "macos",
+    "nixos",
+    "nix-darwin",
+    "garbage-collection",
+    "caches",
+    "xcode",
+    "android"
+  ]
+}
