@@ -4,7 +4,7 @@
     "name": "Luis Quiñones",
     "email": "luis@quinones.pro"
   },
-  "description": "Agent skills grouped by domain: agent workflows, mobile apps, device bring-up, Nix and NixOS, Zen Browser, dependency optimization, and machine maintenance.",
+  "description": "Agent skills grouped by domain: agent workflows, mobile apps, device bring-up, Nix and NixOS, Zen Browser, dependency optimization, machine maintenance, and SUNAT taxes.",
   "plugins": [
     {
       "name": "agent-workflows",
@@ -46,6 +46,12 @@
       "name": "maintenance",
       "source": "./plugins/maintenance",
       "description": "Upkeep of personal and development machines: find what fills a disk, reclaim it safely on Linux, macOS and Nix hosts, and fix the source.",
+      "category": "productivity"
+    },
+    {
+      "name": "sunat",
+      "source": "./plugins/sunat",
+      "description": "Peruvian tax work for natural persons at SUNAT: annual return, refunds, cartas, fines and the proof for each step.",
       "category": "productivity"
     }
   ]

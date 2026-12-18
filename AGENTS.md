@@ -30,6 +30,7 @@ Plugins:
 - `zen-browser` — Zen Browser internals and its flake.
 - `deps` — dependency cost and upgrades across JS, Rust and Go.
 - `maintenance` — disk cleanup on Linux, macOS and Nix machines.
+- `sunat` — a natural person's taxes at SUNAT (Peru).
 
 Claude Code discovers every directory under a plugin's `skills/` automatically. No manifest lists individual skills.
 

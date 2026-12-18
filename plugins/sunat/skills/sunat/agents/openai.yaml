@@ -1,0 +1,4 @@
+interface:
+  display_name: "SUNAT"
+  short_description: "Work a person's SUNAT case: annual return, refunds, cartas, fines, proof"
+  default_prompt: "Use $sunat to review my SUNAT situation and tell me what to file, pay or claim."

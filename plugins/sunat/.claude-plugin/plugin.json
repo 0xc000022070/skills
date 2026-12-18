@@ -1,0 +1,23 @@
+{
+  "name": "sunat",
+  "description": "Peruvian tax work for natural persons at SUNAT: annual return, refunds, cartas, fines and the proof for each step.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Luis Quiñones",
+    "email": "luis@quinones.pro"
+  },
+  "homepage": "https://github.com/0xc000022070/skills",
+  "repository": "https://github.com/0xc000022070/skills",
+  "keywords": [
+    "sunat",
+    "peru",
+    "taxes",
+    "renta-anual",
+    "formulario-709",
+    "formulario-1649",
+    "devolucion",
+    "clave-sol",
+    "mesa-de-partes",
+    "recibos-por-honorarios"
+  ]
+}
