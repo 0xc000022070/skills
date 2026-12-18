@@ -1,0 +1,21 @@
+{
+  "name": "scripting",
+  "description": "Scripting decisions: when a script should be Perl, shell or another tool, and how to keep it maintainable.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Luis Quiñones",
+    "email": "luis@quinones.pro"
+  },
+  "homepage": "https://github.com/0xc000022070/skills",
+  "repository": "https://github.com/0xc000022070/skills",
+  "keywords": [
+    "perl",
+    "scripting",
+    "shell",
+    "bash",
+    "python",
+    "git-hooks",
+    "linters",
+    "one-liners"
+  ]
+}

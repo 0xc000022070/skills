@@ -1,0 +1,4 @@
+interface:
+  display_name: "Perl Scripting"
+  short_description: "Pick Perl, shell or another tool for a script and keep it maintainable"
+  default_prompt: "Use $perl-scripting to choose the tool for this script and write it."

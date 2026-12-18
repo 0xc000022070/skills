@@ -31,6 +31,7 @@ Plugins:
 - `deps` — dependency cost and upgrades across JS, Rust and Go.
 - `maintenance` — disk cleanup on Linux, macOS and Nix machines.
 - `sunat` — a natural person's taxes at SUNAT (Peru).
+- `scripting` — when to script in Perl, shell or another tool, and how to keep it maintainable.
 
 Claude Code discovers every directory under a plugin's `skills/` automatically. No manifest lists individual skills.
 
