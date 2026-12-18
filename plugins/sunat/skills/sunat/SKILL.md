@@ -2,7 +2,7 @@
 name: sunat
 description: Works a natural person's case at SUNAT (Peru) end to end through SUNAT Operaciones en Línea. Reads what SUNAT already holds, reconciles it with receipts and bank statements, files the annual return (Formulario Virtual 709), handles late filing, interest and fines, requests refunds (Formulario 1649), answers cartas and builds the document package for Mesa de Partes Virtual, and keeps proof of every step. Use when asked to declare renta anual, file or rectify a 709, recover a saldo a favor or devolución, answer a carta inductiva, pedido de información or resolución, check deuda, multas or valores, or collect recibos por honorarios, retenciones and constancias from Clave SOL. Rentas de trabajo (cuarta and quinta categoría) only. Not for companies or tercera categoría.
 allowed-tools: Read Grep Glob Edit Write
-disable-model-invocation: false
+disable-model-invocation: true
 metadata:
   author: Luis Quiñones
   version: "1.0.0"
