@@ -1,46 +1,207 @@
-#!/usr/bin/env bash
-set -euo pipefail
-export LC_ALL=C.UTF-8
+#!/usr/bin/env perl
+# Lints skills and plugin manifests as staged in the index. Reports every problem in one run.
+# Skill checks run on skills with staged changes; --all checks every skill.
+use strict;
+use warnings;
+use JSON::PP;
+use open qw(:std :encoding(UTF-8));
 
-max=1024
-warn=850
-status=0
+my ($DESC_MAX, $DESC_WARN, $NAME_MAX) = (400, 250, 64);
+my $SKILL_DIR  = '${CLAUDE_SKILL_DIR}';
+my $SHELLS     = qr/bash|sh|zsh|fish|dash|python3?|perl|node|ruby|deno|bun|npx|env|xargs|eval|exec|git/;
+my $NON_STRING = qr/\A(?:[-+]?[\d.]+|true|false|yes|no|on|off|null|~|)\z/i;
+my $NOT_THIRD  = qr/\b(I|I'm|[Mm]e|[Mm]y|[Yy]ou|[Yy]our|[Yy]ou're|[Ww]e|[Oo]ur)\b/;
 
-mapfile -t files < <(git diff --cached --name-only --diff-filter=ACMR -- '*SKILL.md')
+my $errors = 0;
+sub error   { print STDERR "error: $_[0]: $_[1]\n"; $errors++; return }
+sub warning { print STDERR "warning: $_[0]: $_[1]\n" }
 
-for f in "${files[@]}"; do
-  raw=$(git show ":$f" | awk 'NR==1 && $0=="---" {fm=1; next} fm && $0=="---" {exit} fm && /^description:/ {sub(/^description:[ \t]*/, ""); print; exit}')
+sub git {
+  open my $fh, '-|:encoding(UTF-8)', 'git', @_ or die "git @_: $!\n";
+  local $/;
+  my $out = <$fh>;
+  close $fh;
+  return $? ? undef : $out // '';
+}
 
-  if [[ -z $raw ]]; then
-    echo "error: $f has no description" >&2
-    status=1
-    continue
-  fi
+# Index path => file mode.
+my %mode = map { /^(\d+) \S+ \d+\t(.*)$/ ? ($2 => $1) : () } split /\n/, git(qw(ls-files -s));
 
-  case $raw in
-    \'*\') desc=${raw:1:-1}; desc=${desc//\'\'/\'} ;;
-    \"*\") desc=${raw:1:-1} ;;
-    \>* | \|*)
-      echo "error: $f uses a block scalar description; keep it on one line" >&2
-      status=1
-      continue
-      ;;
-    *)
-      desc=$raw
-      if [[ $desc == *': '* || $desc == *' #'* ]]; then
-        echo "error: $f description contains ': ' or ' #' unquoted; quote it or reword" >&2
-        status=1
-      fi
-      ;;
-  esac
+sub under {
+  my @paths = sort grep { index($_, "$_[0]/") == 0 } keys %mode;
+  return @paths;
+}
 
-  len=$(printf '%s' "$desc" | wc -m)
-  if ((len > max)); then
-    echo "error: $f description is $len chars (max $max)" >&2
-    status=1
-  elif ((len > warn)); then
-    echo "warning: $f description is $len chars (warn above $warn, max $max)" >&2
-  fi
-done
+sub unquote {
+  my $v = shift;
+  return $1 =~ s/''/'/gr if $v =~ /\A'(.*)'\z/;
+  return $1 if $v =~ /\A"(.*)"\z/;
+  return $v;
+}
 
-exit $status
+sub resolve {
+  my ($from, $link) = @_;
+  my @parts = split m{/}, $from;
+  pop @parts;
+  for (split m{/}, $link) {
+    next if $_ eq '.' || $_ eq '';
+    $_ eq '..' ? pop @parts : push @parts, $_;
+  }
+  return join '/', @parts;
+}
+
+sub load_skill {
+  my $dir  = shift;
+  my $file = "$dir/SKILL.md";
+  my ($fm, $body) = git('show', ":$file") =~ /\A---\n(.*?)\n---\n(.*)\z/s;
+  return error($file, 'no frontmatter') unless defined $fm;
+  return {
+    dir   => $dir,
+    file  => $file,
+    name  => $dir =~ s{.*/}{}r,
+    fm    => $fm,
+    field => { map { /^([\w-]+):[ \t]*(.*?)\s*$/ ? ($1 => $2) : () } split /\n/, $fm },
+    docs  => { $file => $body, map { $_ => git('show', ":$_") } under("$dir/references") },
+  };
+}
+
+sub check_name {
+  my $s = shift;
+  my ($f, $name) = ($s->{file}, $s->{field}{name});
+  return error($f, 'no name') unless defined $name;
+  $name = unquote($name);
+  error($f, "name '$name' does not match directory '$s->{name}'") if $name ne $s->{name};
+  error($f, "name '$name' is not kebab-case") unless $name =~ /\A[a-z0-9]+(?:-[a-z0-9]+)*\z/;
+  error($f, "name is over $NAME_MAX chars") if length $name > $NAME_MAX;
+  error($f, 'name contains reserved word anthropic or claude') if $name =~ /anthropic|claude/;
+}
+
+sub check_invocation {
+  my $s = shift;
+  return if ($s->{field}{'disable-model-invocation'} // '') =~ /\A(?:true|false)\z/;
+  error($s->{file}, "no disable-model-invocation. Ask the user whether $s->{name} should load on its own (false) or only when called as a command (true); do not pick for them");
+}
+
+sub check_description {
+  my $s = shift;
+  my ($f, $raw) = ($s->{file}, $s->{field}{description} // '');
+  return error($f, 'no description') if $raw eq '';
+  return error($f, 'description is a block scalar; keep it on one line') if $raw =~ /\A[>|]/;
+  my $desc = unquote($raw);
+  error($f, "description contains ': ' or ' #' unquoted; quote it or reword") if $desc eq $raw && $desc =~ /: | #/;
+  my $len = length $desc;
+  if ($len > $DESC_MAX) {
+    error($f, "description is $len chars (max $DESC_MAX)");
+  } elsif ($len > $DESC_WARN) {
+    warning($f, "description is $len chars (warn above $DESC_WARN, max $DESC_MAX)");
+  }
+  error($f, 'description contains < or >') if $desc =~ /[<>]/;
+  error($f, "description is not third person ('$1')") if $desc =~ $NOT_THIRD;
+}
+
+sub check_metadata {
+  my $s = shift;
+  my ($block) = $s->{fm} =~ /^metadata:[ \t]*\n((?:[ \t]+.*\n?)*)/m or return;
+  for (split /\n/, $block) {
+    my ($k, $v) = /^\s+([\w-]+):[ \t]*(.*?)\s*$/ or next;
+    error($s->{file}, "metadata.$k is not a string; quote it") if $v =~ $NON_STRING;
+  }
+}
+
+sub check_allowed_tools {
+  my $s = shift;
+  for my $tool (($s->{field}{'allowed-tools'} // '') =~ /(Bash(?:\([^)]*\))?)/g) {
+    next unless $tool eq 'Bash' || $tool =~ /\ABash\(\s*(?:\*|(?:$SHELLS)(?::\*| \*|\*)?)\s*\)\z/;
+    error($s->{file}, "allowed-tools grants an unscoped shell: $tool. Scope it to subcommands or to $SKILL_DIR/scripts/<name>, and ask the user before widening a grant");
+  }
+}
+
+sub check_openai {
+  my $s = shift;
+  my $f = "$s->{dir}/agents/openai.yaml";
+  return error($s->{file}, 'no sibling agents/openai.yaml') unless exists $mode{$f};
+  return if git('show', ":$f") =~ /^\s*default_prompt:.*\$\Q$s->{name}\E(?![a-z0-9-])/m;
+  error($f, "default_prompt does not mention \$$s->{name}");
+}
+
+sub check_links {
+  my $s = shift;
+  my %linked;
+  for my $doc (sort keys %{ $s->{docs} }) {
+    while ($s->{docs}{$doc} =~ /\]\(\s*([^)\s#]+)/g) {
+      my $link = $1;
+      next if $link =~ m{\A(?:[a-z][\w+.-]*:|/)}i;
+      my $target = resolve($doc, $link);
+      error($doc, "links to missing $link") unless exists $mode{$target} || under($target);
+      $linked{$target} = 1 if $doc eq $s->{file};
+    }
+  }
+  error($_, 'not linked from SKILL.md; link every reference from SKILL.md, one level deep')
+    for grep { !$linked{$_} } under("$s->{dir}/references");
+}
+
+sub check_scripts {
+  my $s   = shift;
+  my $dir = $s->{dir};
+  for my $doc (sort keys %{ $s->{docs} }) {
+    my $text = $s->{docs}{$doc};
+    my %seen;
+    while ($text =~ /(?<!\Q$SKILL_DIR\E\/)\bscripts\/([\w.-]+)/g) {
+      next if $seen{$1}++ || !exists $mode{"$dir/scripts/$1"};
+      error($doc, "calls scripts/$1 by bare path, which resolves against the working directory; use $SKILL_DIR/scripts/$1");
+    }
+    while ($text =~ /\Q$SKILL_DIR\E\/(scripts\/[\w.-]+)/g) {
+      error($doc, "calls $1, which is not in the skill") unless exists $mode{"$dir/$1"};
+    }
+  }
+  error($_, 'not executable; run git update-index --chmod=+x') for grep { $mode{$_} ne '100755' } under("$dir/scripts");
+}
+
+sub check_unique_names {
+  my %seen;
+  for (@_) {
+    my $name = s{.*/}{}r;
+    error($_, "skill name $name is also used by $seen{$name}") if $seen{$name};
+    $seen{$name} = $_;
+  }
+}
+
+sub check_manifests {
+  my $json   = JSON::PP->new;
+  my $mf     = '.claude-plugin/marketplace.json';
+  my $market = eval { $json->decode(git('show', ":$mf")) } or return error($mf, "missing or invalid: $@");
+  my %entries = map { $_->{name} => $_ } @{ $market->{plugins} // [] };
+
+  for my $pj (sort grep { m{^plugins/[^/]+/\.claude-plugin/plugin\.json$} } keys %mode) {
+    my ($dir) = $pj =~ m{^plugins/([^/]+)/};
+    my $plugin = eval { $json->decode(git('show', ":$pj")) };
+    unless ($plugin) { error($pj, "invalid JSON: $@"); next }
+    error($pj, "name '$plugin->{name}' does not match directory '$dir'") if ($plugin->{name} // '') ne $dir;
+    my $entry = delete $entries{$dir};
+    unless ($entry) { error($mf, "no entry for plugin $dir"); next }
+    error($mf, "entry $dir source is not ./plugins/$dir") if ($entry->{source} // '') ne "./plugins/$dir";
+    error($mf, "entry $dir description differs from $pj") if ($entry->{description} // '') ne ($plugin->{description} // '');
+  }
+  error($mf, "entry $_ has no plugins/$_/.claude-plugin/plugin.json") for sort keys %entries;
+}
+
+my @SKILL_CHECKS = (
+  \&check_name, \&check_invocation, \&check_description, \&check_metadata,
+  \&check_allowed_tools, \&check_openai, \&check_links, \&check_scripts,
+);
+
+my $all     = grep { $_ eq '--all' } @ARGV;
+my @skills  = sort map { m{^(plugins/[^/]+/skills/[^/]+)/SKILL\.md$} ? $1 : () } keys %mode;
+my %changed = map { m{^(plugins/[^/]+/skills/[^/]+)/} ? ($1 => 1) : () }
+  split /\n/, git(qw(diff --cached --name-only --diff-filter=ACMRD));
+
+check_unique_names(@skills);
+for my $dir ($all ? @skills : grep { $changed{$_} } @skills) {
+  my $s = load_skill($dir) or next;
+  $_->($s) for @SKILL_CHECKS;
+}
+check_manifests();
+
+exit 0 unless $errors;
+print STDERR "\n$errors error(s). Fix them all before committing. Shortening a description, dropping a grant or changing when a skill loads changes the skill: ask the user first. Do not bypass this hook.\n";
+exit 1;

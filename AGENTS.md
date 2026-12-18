@@ -44,7 +44,7 @@ Claude Code discovers every directory under a plugin's `skills/` automatically. 
 6. If the skill adds new domain terms, append them to `keywords` in that plugin's `plugin.json`.
 7. Run `claude plugin validate .` and `claude plugin validate plugins/<plugin-name>`.
 
-After cloning, run `git config core.hooksPath .githooks`. The pre-commit hook rejects a description over 1024 chars or with an unquoted `: `, and warns above 850.
+After cloning, run `git config core.hooksPath .githooks`. The pre-commit hook (Perl) lints skills with staged changes and the plugin manifests. It rejects: a description over 400 chars (warns above 250), not in third person, with `<`/`>`, an unquoted `: ` or a block scalar; a `name` not matching its directory, over 64 chars or containing `anthropic`/`claude`; a missing `disable-model-invocation`; non-string `metadata` values; unscoped shell grants such as `Bash(bash:*)` or `Bash(git:*)`; a missing `agents/openai.yaml` or one whose `default_prompt` lacks `$<skill-name>`; broken relative links; references not linked from SKILL.md; bundled scripts called without `${CLAUDE_SKILL_DIR}/` or not executable; and plugin/marketplace drift. Run `.githooks/pre-commit --all` to lint every skill.
 
 ## Adding a Plugin
 
@@ -57,7 +57,7 @@ After cloning, run `git config core.hooksPath .githooks`. The pre-commit hook re
 ```yaml
 ---
 name: <skill-name>
-description: <what it does + when to use, one paragraph, <=1024 chars>
+description: <what it does + when to use, one paragraph, <=400 chars>
 allowed-tools: Read Grep Glob Edit Write
 disable-model-invocation: false
 metadata:
@@ -68,7 +68,7 @@ metadata:
 ```
 
 - `name` — required, kebab-case, matches the directory.
-- `description` — required, <=1024 chars. Lead with what the skill does, then the concrete triggers ("Use when ..."); this text drives auto-invocation.
+- `description` — required, <=400 chars (about 100 tokens); every skill's description sits in the agent's context. Lead with what the skill does, then the concrete triggers ("Use when ..."); this text drives auto-invocation.
 - `allowed-tools` — optional, space-separated tools pre-approved without a prompt. Grant only what the skill needs. Omit `Bash` unless the skill must run shell unprompted; scope it (`Bash(npm:*)`) when you do.
 - `argument-hint` — optional, quoted; the arguments shown for the slash command.
 - `disable-model-invocation` — `false` lets Claude auto-invoke on matching work; `true` for run-only-when-asked skills.
