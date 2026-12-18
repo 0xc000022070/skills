@@ -1,7 +1,7 @@
 ---
 name: nix-patch
-description: Change upstream software with an intent-named .patch wired through an overlay, made from a temporary clone. Use when asked to patch a package or change how a program behaves.
-allowed-tools: Read Grep Glob Edit Write Bash(git:*) Bash(nix:*)
+description: Changes upstream software with an intent-named .patch wired through an overlay, made from a temporary clone. Use when asked to patch a package or change how a program behaves.
+allowed-tools: Read Grep Glob Edit Write Bash(git clone:*) Bash(git log:*) Bash(nix:*)
 disable-model-invocation: false
 metadata:
   author: Luis Quiñones

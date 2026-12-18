@@ -1,7 +1,7 @@
 ---
 name: zen-browser-internals
-description: Map of Zen Browser internals — source tree, feature managers, profile state files (jsonlz4 session store, live folders, shortcuts, mods), prefs system, and profile locking. Use when diagnosing Zen behavior, decoding a profile state file, locating the code behind a feature ("why does Zen do X"), checking a pref default, or verifying how the browser persists spaces, pins, folders, split views, or live folders. Browser-side knowledge only; for the Nix flake that packages Zen, use zen-browser-flake-dev.
-allowed-tools: Read Grep Glob Bash(rg:*) Bash(dejsonlz4:*) Bash(jq:*) Bash(sqlite3:*) Bash(git:*)
+description: Maps Zen Browser internals — source tree, prefs, profile state files (jsonlz4 session store, spaces, pins, folders, live folders, mods) and profile locking. Use to explain Zen behavior, decode a state file or find the code behind a feature. The Nix flake goes to zen-browser-flake-dev.
+allowed-tools: Read Grep Glob Bash(rg:*) Bash(dejsonlz4:*) Bash(jq:*) Bash(sqlite3:*) Bash(git clone:*) Bash(git log:*) Bash(git grep:*) Bash(git show:*)
 disable-model-invocation: false
 metadata:
   author: Luis Quiñones

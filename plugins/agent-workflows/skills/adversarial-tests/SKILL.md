@@ -1,6 +1,6 @@
 ---
 name: adversarial-tests
-description: Write adversarial tests that attack a module's implicit assumptions through its public API, with boundary cases and language sanitizers; defects stay as expected-failure tests. Use for hardening error handling, boundary behavior, or hunting silent failures.
+description: Writes adversarial tests that attack a module's hidden assumptions through its public API, with boundary inputs, error paths and sanitizers; defects stay as expected-failure tests. Use to harden error handling or hunt silent failures.
 allowed-tools: Read Grep Glob Edit Write
 disable-model-invocation: true
 metadata:

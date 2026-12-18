@@ -9,7 +9,7 @@
     {
       "name": "agent-workflows",
       "source": "./plugins/agent-workflows",
-      "description": "Git commits, adversarial decision review and test writing, and supervision and voice control of Herdr coding agents.",
+      "description": "Git commits, adversarial decision review and test writing, and supervision of Herdr coding agents.",
       "category": "productivity"
     },
     {

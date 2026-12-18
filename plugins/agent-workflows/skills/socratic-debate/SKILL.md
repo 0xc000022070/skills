@@ -1,6 +1,6 @@
 ---
 name: socratic-debate
-description: Stress-test a technical decision by verifying facts first, then running one adversarial questioning pass over what remains; escalates to a bounded Socrates/Plato dialectic with investigators only for material, costly-to-reverse judgment calls. Produces a ledger of atomic claims with evidence tiers, a recommendation with a confidence cap, open cruxes, tradeoffs, and honest independence reporting. Use when choosing between competing designs, when an assumption the work depends on is uncertain, when agents or the user disagree on an approach, before an irreversible or high-blast-radius change, or when asked to challenge, audit, or pressure-test a plan or one's own prior work.
+description: Stress-tests a technical decision by verifying facts, then questioning what remains; escalates to a bounded multi-agent debate only for costly, irreversible calls. Use to choose between designs, settle a disagreement, test an uncertain assumption, or pressure-test a plan.
 allowed-tools: Read Grep Glob Write
 disable-model-invocation: false
 metadata:

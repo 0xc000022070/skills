@@ -1,7 +1,7 @@
 ---
 name: zen-browser-flake-dev
-description: Development map for the 0xc000022070/zen-browser-flake repo (Nix flake + home-manager module packaging Zen Browser). Use when adding or changing HM options, writing activation scripts for profile state files, touching packaging/wrapping/runtime libs, working the update pipeline (sources.json, update.sh, CI), running the VM test suites, or triaging user issues against the right layer. Covers repo architecture, the activation-script contract, hard rules, and workflows. For browser-side formats and source navigation, use zen-browser-internals.
-allowed-tools: Read Grep Glob Edit Write Bash(nix:*) Bash(gh:*) Bash(alejandra:*) Bash(deadnix:*) Bash(rg:*) Bash(git:*)
+description: Development map of the 0xc000022070/zen-browser-flake repo, the Nix flake and home-manager module for Zen Browser. Use when changing HM options, activation scripts, packaging, the update pipeline or VM tests, or triaging its issues. Browser internals go to zen-browser-internals.
+allowed-tools: Read Grep Glob Edit Write Bash(nix:*) Bash(gh:*) Bash(alejandra:*) Bash(deadnix:*) Bash(rg:*) Bash(git status:*) Bash(git diff:*) Bash(git log:*) Bash(git show:*)
 disable-model-invocation: false
 metadata:
   author: Luis Quiñones

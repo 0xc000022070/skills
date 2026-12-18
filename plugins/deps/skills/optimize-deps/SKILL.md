@@ -1,7 +1,7 @@
 ---
 name: optimize-deps
-description: Cut what a project's dependencies cost and keep them current, in any ecosystem (JS/pnpm, Rust/cargo, Go modules). Measures each dependency's share of the shipped artifact, then drops, swaps, re-imports or bumps it, proving each change with an equivalence check and before/after numbers. Use when asked to shrink a bundle or binary, speed up a build, prune or replace libraries, clear advisories, or upgrade dependencies outside Nix.
-allowed-tools: Read Grep Glob Edit Bash(pnpm:*) Bash(perl:*) Bash(cargo:*) Bash(go:*) Bash(bash:*) Bash(git diff:*) Bash(git log:*)
+description: Cuts what dependencies cost in JS/pnpm, Rust/cargo and Go projects. Measures each one's share of the shipped artifact, then drops, swaps or bumps it with before/after numbers. Use to shrink a bundle or binary, speed up a build, prune libraries, clear advisories or upgrade outside Nix.
+allowed-tools: Read Grep Glob Edit Bash(pnpm:*) Bash(cargo:*) Bash(go:*) Bash("${CLAUDE_SKILL_DIR}/scripts/go-sizes.sh" *) Bash("${CLAUDE_SKILL_DIR}/scripts/metro-sizes.pl" *) Bash(git diff:*) Bash(git log:*)
 disable-model-invocation: false
 metadata:
   author: Luis Quiñones
@@ -20,6 +20,8 @@ Read the one that matches before step 1. A polyglot repo: one pass per ecosystem
 
 Builds are heavy. Run one build at a time; never two cargo/gradle/metro builds
 in parallel.
+
+Skill dir: `${CLAUDE_SKILL_DIR}`; references write it as `<skill-dir>`.
 
 ## 0. Baseline the gates
 

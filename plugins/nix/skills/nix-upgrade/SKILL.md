@@ -1,7 +1,7 @@
 ---
 name: nix-upgrade
-description: Upgrade nixpkgs, home-manager and nix-darwin in a flake, fix what breaks, deploy, and report security fixes and news against the config. Use when asked to upgrade or bump the system.
-allowed-tools: Read Grep Glob Edit Bash(nix:*) Bash(gh:*) Bash(bash:*) Bash(jq:*) Bash(git log:*) Bash(git diff:*) Bash(df:*)
+description: Upgrades nixpkgs, home-manager and nix-darwin in a flake, fixes what breaks, deploys, and reports security fixes and news against the config. Use when asked to upgrade or bump the system.
+allowed-tools: Read Grep Glob Edit Bash(nix:*) Bash(gh:*) Bash("${CLAUDE_SKILL_DIR}/scripts/stale-inputs.sh" *) Bash(jq:*) Bash(git log:*) Bash(git diff:*) Bash(df:*)
 disable-model-invocation: false
 metadata:
   author: Luis Quiñones
@@ -38,7 +38,7 @@ Tell the user, then proceed. Stop only if a disruption applies.
 - Which inputs move, that sudo is needed, that aarch64-darwin builds from source.
 - `df -h /nix`: the build needs room for a second closure. Short: read
   [space.md](references/space.md) first.
-- Stale inputs by commit count: `bash <this skill dir>/scripts/stale-inputs.sh`
+- Stale inputs by commit count: `"${CLAUDE_SKILL_DIR}/scripts/stale-inputs.sh"`
   (needs `jq`, `gh`). Skip plumbing
   (`systems`, `flake-parts`). Offer app inputs at least 2 weeks or 50 commits
   behind, with numbers; bump only the ones picked.

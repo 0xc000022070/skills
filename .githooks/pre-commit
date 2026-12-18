@@ -7,6 +7,7 @@ use JSON::PP;
 use open qw(:std :encoding(UTF-8));
 
 my ($DESC_MAX, $DESC_WARN, $NAME_MAX) = (400, 250, 64);
+my $REF_DIR    = '<skill-dir>';
 my $SKILL_DIR  = '${CLAUDE_SKILL_DIR}';
 my $SHELLS     = qr/bash|sh|zsh|fish|dash|python3?|perl|node|ruby|deno|bun|npx|env|xargs|eval|exec|git/;
 my $NON_STRING = qr/\A(?:[-+]?[\d.]+|true|false|yes|no|on|off|null|~|)\z/i;
@@ -140,20 +141,25 @@ sub check_links {
     for grep { !$linked{$_} } under("$s->{dir}/references");
 }
 
+# Claude Code expands ${CLAUDE_SKILL_DIR} only in SKILL.md, so references use <skill-dir>, which SKILL.md defines.
 sub check_scripts {
   my $s   = shift;
   my $dir = $s->{dir};
   for my $doc (sort keys %{ $s->{docs} }) {
-    my $text = $s->{docs}{$doc};
+    my $text   = $s->{docs}{$doc};
+    my $prefix = $doc eq $s->{file} ? $SKILL_DIR : $REF_DIR;
     my %seen;
-    while ($text =~ /(?<!\Q$SKILL_DIR\E\/)\bscripts\/([\w.-]+)/g) {
+    while ($text =~ /(?<!\Q$prefix\E\/)\bscripts\/([\w.-]+)/g) {
       next if $seen{$1}++ || !exists $mode{"$dir/scripts/$1"};
-      error($doc, "calls scripts/$1 by bare path, which resolves against the working directory; use $SKILL_DIR/scripts/$1");
+      error($doc, "calls scripts/$1 without $prefix/, so it resolves against the working directory; use $prefix/scripts/$1");
     }
-    while ($text =~ /\Q$SKILL_DIR\E\/(scripts\/[\w.-]+)/g) {
+    while ($text =~ /\Q$prefix\E\/(scripts\/[\w.-]+)/g) {
       error($doc, "calls $1, which is not in the skill") unless exists $mode{"$dir/$1"};
     }
   }
+  my $body = $s->{docs}{ $s->{file} };
+  error($s->{file}, "references use $REF_DIR but SKILL.md never defines it; add: Skill dir: \`$SKILL_DIR\`; references write it as \`$REF_DIR\`.")
+    if (grep { index($_, "$REF_DIR/") >= 0 } values %{ $s->{docs} }) && !($body =~ /\Q$SKILL_DIR\E/ && index($body, $REF_DIR) >= 0);
   error($_, 'not executable; run git update-index --chmod=+x') for grep { $mode{$_} ne '100755' } under("$dir/scripts");
 }
 

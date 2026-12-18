@@ -1,6 +1,6 @@
 ---
 name: android-camerax-mediapipe
-description: Run MediaPipe Tasks (pose, hand, face landmarkers) live on Android with CameraX and Jetpack Compose, and draw a stable landmark overlay that lines up with the viewfinder. Use when wiring ImageAnalysis to a landmarker in LIVE_STREAM mode, frames are dropped or the landmarker throws on timestamps, the skeleton is offset, stretched or mirrored wrong relative to the preview, joints flicker or jitter, the app crashes on rotation with the GPU delegate, off-screen limbs are drawn, portrait vs landscape frame sizes confuse downstream geometry, or a Compose camera screen leaves empty space or pushes the preview off screen.
+description: Runs MediaPipe pose, hand and face landmarkers live on Android with CameraX and Compose, with an overlay that matches the preview. Use for LIVE_STREAM ImageAnalysis wiring, dropped frames, timestamp errors, an offset, mirrored or jittery skeleton, or GPU-delegate crashes on rotation.
 allowed-tools: Read Grep Glob Edit Write
 disable-model-invocation: false
 metadata:

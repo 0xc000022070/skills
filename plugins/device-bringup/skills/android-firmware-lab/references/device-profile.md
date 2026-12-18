@@ -30,7 +30,7 @@ Never use model name alone. Establish:
 
 ## Read-only collection
 
-Use `scripts/collect-device-profile.sh`. It reads properties and virtual files. It does not reboot, unlock, flash, erase, remount, or change a property.
+Use `"<skill-dir>/scripts/collect-device-profile.sh"`. It reads properties and virtual files. It does not reboot, unlock, flash, erase, remount, or change a property.
 
 Important manual additions:
 

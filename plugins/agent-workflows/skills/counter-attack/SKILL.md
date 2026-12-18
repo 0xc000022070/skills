@@ -1,6 +1,6 @@
 ---
 name: counter-attack
-description: Supervise every coding agent running in a Herdr pane and counterargue its finished work until the result is defined and committed cleanly. A background watcher wakes this session when an agent settles; a fresh reviewer verifies the agent's work with tools and the supervisor sends back only material, falsifiable challenges, then asks the agent to commit, amending when safe instead of stacking commits. Bounded per pane and per run; runs attended or unattended overnight and leaves a morning report. Use when the user invokes /counter-attack, asks to supervise, audit, or challenge the agents in their Herdr panes, or wants agents kept honest while they sleep.
+description: Supervises coding agents in Herdr panes, attended or overnight. When an agent settles, a fresh reviewer checks its work with tools, only falsifiable challenges go back, and the agent commits cleanly. Leaves a morning report.
 allowed-tools: Read Write Edit Agent AskUserQuestion Bash(herdr agent list:*) Bash(herdr agent get:*) Bash(herdr agent read:*) Bash(herdr agent explain:*) Bash(herdr agent prompt:*) Bash(jq:*)
 disable-model-invocation: true
 metadata:
@@ -17,7 +17,7 @@ targets, spawns reviewers, gates and sends prompts, and keeps state on disk.
 The back-and-forth with each target (counter, answer, re-review) is the
 whole dialectic; reviewers do not run socratic-debate.
 
-Scripts live in `scripts/` next to this file. Call them by absolute path.
+Skill dir: `${CLAUDE_SKILL_DIR}`; references write it as `<skill-dir>`. Reviewers write `COUNTER.md` and `FINALIZE.md` from [references/prompts.md](references/prompts.md).
 
 ## Step 0: Guards
 
@@ -35,7 +35,7 @@ is dead or missing to `"status": "stale"`.
 
 ## Step 2: Ask
 
-Run `scripts/targets.sh`. Zero targets: say so and stop. Then one
+Run `"${CLAUDE_SKILL_DIR}/scripts/targets.sh"`. Zero targets: say so and stop. Then one
 AskUserQuestion call with two questions:
 
 1. **Targets**: `All agent panes (<n>)` | `Pick specific panes`.
@@ -74,7 +74,7 @@ current `leaf`, including skips; the watcher only wakes for a leaf it has
 not seen.
 
 Sleep mode: an unattended permission prompt blocks the whole night. While
-the user is still here, run `scripts/can-inject.sh <pane> <seq> sleep` on one
+the user is still here, run `"${CLAUDE_SKILL_DIR}/scripts/can-inject.sh" <pane> <seq> sleep` on one
 target and arm the watcher (Step 5) before the first cycle; confirm
 `watch.lock` holds a live PID. If either asked for approval, tell the user to allow it
 permanently or relaunch with `claude --permission-mode bypassPermissions`.
@@ -87,7 +87,7 @@ already-settled work is reviewable now.
 Run on start and on every watcher exit. First re-read STATE.json and this
 file; after compaction they are the only memory.
 
-1. `scripts/targets.sh`. Mark missing panes `gone`. Ready panes: status
+1. `"${CLAUDE_SKILL_DIR}/scripts/targets.sh"`. Mark missing panes `gone`. Ready panes: status
    `idle` or `done`, `pending_bg` 0, leaf differs from STATE, not focused in
    awake mode, inside `only`, and pane status not `settled`, `capped`, or
    `gone`.
@@ -113,7 +113,7 @@ file; after compaction they are the only memory.
    them stays as small as Herdr allows:
 
    ```bash
-   <skill-dir>/scripts/can-inject.sh <pane> <seq> <mode> &&
+   "${CLAUDE_SKILL_DIR}/scripts/can-inject.sh" <pane> <seq> <mode> &&
      herdr agent prompt <pane> "$(cat <review-dir>/<FILE>.md)" \
        --wait --until working --until blocked --timeout 15000
    ```
@@ -146,7 +146,7 @@ anything in a target pane. Blocked targets go in the report only.
 
 ```text
 Bash(run_in_background: true, timeout: 7200000):
-  <skill-dir>/scripts/watch.sh <state-dir> 45 6600
+  "${CLAUDE_SKILL_DIR}/scripts/watch.sh" <state-dir> 45 6600
 ```
 
 Its exit re-invokes this session. `WATCH ready [...]`: Step 4. `WATCH

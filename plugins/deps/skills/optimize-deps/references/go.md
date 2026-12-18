@@ -3,7 +3,7 @@
 ## Measure
 
 ```sh
-bash <this skill dir>/scripts/go-sizes.sh <module dir> <./cmd/pkg> <out dir>
+"<skill-dir>/scripts/go-sizes.sh" <module dir> <./cmd/pkg> <out dir>
 ```
 
 It prints the stripped binary size (`-trimpath -ldflags="-s -w"`) and writes

@@ -1,6 +1,6 @@
 ---
 name: commit
-description: Inspect current Git changes and create one or more clean, atomic commits that preserve unrelated work and follow the repository's message convention. Use when the user asks to commit, checkpoint, record, or split current changes into commits.
+description: Inspects Git changes and makes clean atomic commits in the repository's message convention, leaving unrelated work untouched. Use when asked to commit, checkpoint, or split changes into commits.
 allowed-tools: Read Grep Glob Bash(git status:*) Bash(git diff:*) Bash(git log:*) Bash(git config:*) Bash(git submodule:*) Bash(git add:*) Bash(git commit:*) Bash(git show:*) Bash(git rev-parse:*)
 disable-model-invocation: false
 model: sonnet

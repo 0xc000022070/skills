@@ -25,7 +25,7 @@ Common magic values:
 | EROFS | little-endian `0xe0f5e1e2` at filesystem superblock |
 | ext4 | little-endian `0xef53` at superblock offset 0x438 |
 
-Run `scripts/inspect-image.py` for a first pass. Then use canonical format tools.
+Run `"<skill-dir>/scripts/inspect-image.py"` for a first pass. Then use canonical format tools.
 
 ## Inspection pipeline
 

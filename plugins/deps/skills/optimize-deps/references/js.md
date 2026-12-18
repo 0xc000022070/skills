@@ -8,7 +8,7 @@ with sourcemaps as plain JS so byte offsets match the map:
 ```sh
 APP_VARIANT=development pnpm exec expo export --platform android \
   --source-maps --no-bytecode --output-dir <scratch>/export
-perl <this skill dir>/scripts/metro-sizes.pl <export>/_expo/static/js/android/<bundle>.js
+"<skill-dir>/scripts/metro-sizes.pl" <export>/_expo/static/js/android/<bundle>.js
 ```
 
 The map is an index map (`sections[]`, one per module); VLQ `mappings`
@@ -17,7 +17,7 @@ parsing does not apply. The script needs `jq` and `perl`.
 Bytes and modules for one package or chain, grouped by subpath:
 
 ```sh
-perl <this skill dir>/scripts/metro-sizes.pl <bundle>.js '<source-regex>'
+"<skill-dir>/scripts/metro-sizes.pl" <bundle>.js '<source-regex>'
 ```
 
 Many modules for a small API surface means a barrel or locale import. To find

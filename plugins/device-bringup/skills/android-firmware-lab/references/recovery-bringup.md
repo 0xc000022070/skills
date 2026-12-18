@@ -68,7 +68,7 @@ Use `avbtool --calc_max_image_size` when adding an AVB footer. The unpadded payl
 Run before building:
 
 ```sh
-python3 scripts/audit-recovery-tree.py device/vendor/codename \
+"<skill-dir>/scripts/audit-recovery-tree.py" device/vendor/codename \
   --expected codename \
   --expected model-number \
   --launch-android 10 \
@@ -151,7 +151,7 @@ Validate block-device paths against the target partition map. Distinguish bootlo
 
 A failed recovery cannot export volatile logs after the fact when USB, persistent storage, pstore, external media, and UART are all unavailable. Plan the evidence channel before boot.
 
-Bundle `scripts/collect-recovery-diagnostics.sh` into the candidate and invoke it from a one-shot recovery init service. Pass an explicit output directory on storage already proven safe and writable. Preferred destinations:
+Bundle `"<skill-dir>/scripts/collect-recovery-diagnostics.sh"` into the candidate and invoke it from a one-shot recovery init service. Pass an explicit output directory on storage already proven safe and writable. Preferred destinations:
 
 1. Dedicated `/cache/recovery/bringup/<candidate-hash>/` when `/cache` exists and mounts correctly.
 2. `/data/media/0/...` only after userdata mounts and decryption semantics are understood.
@@ -201,7 +201,7 @@ A route that has not been exercised is not a restore path.
 Compare stock and candidate before every boot:
 
 ```sh
-python3 scripts/compare-boot-images.py stock-recovery.img candidate-recovery.img \
+"<skill-dir>/scripts/compare-boot-images.py" stock-recovery.img candidate-recovery.img \
   --partition-size 67108864 \
   --expected codename \
   --forbid donor-codename \
@@ -222,7 +222,7 @@ Name candidates by hypothesis or source commit, not `v2`, `v3`, or `final`. Stor
 During a manual boot, correlate the host and target timelines:
 
 ```sh
-scripts/observe-recovery-boot.sh \
+"<skill-dir>/scripts/observe-recovery-boot.sh" \
   --image candidate-recovery.img \
   --output logs/candidate-hash \
   --duration 90 \

@@ -1,6 +1,6 @@
 ---
 name: mobile-nixos-port
-description: Port Mobile NixOS to an Android phone or tablet — vendor kernels in Nix, boot images the bootloader accepts, stage-1 bring-up (framebuffer, backlight, USB gadget, SSH), and running a port unattended. Use for adding a device to a mobile-config-style repo, mobile.* options, a boot that shows nothing or goes silent, an unreachable device, vendor drivers and firmware blobs, and systemd on an old kernel. For stock Android firmware, AVB, recovery or root, use android-firmware-lab.
+description: Ports Mobile NixOS to Android phones and tablets — vendor kernels in Nix, boot images the bootloader accepts, stage-1 display, USB gadget and SSH. Use for adding a device, mobile.* options, a blank or silent boot, an unreachable device or firmware blobs. Stock Android goes to android-firmware-lab.
 allowed-tools: Read Grep Glob Edit Write Bash(nix:*) Bash(adb:*) Bash(fastboot:*) Bash(sha256sum:*) Bash(file:*)
 disable-model-invocation: false
 metadata:

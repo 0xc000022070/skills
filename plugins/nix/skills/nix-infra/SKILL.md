@@ -1,6 +1,6 @@
 ---
 name: nix-infra
-description: Provision, secure and deploy NixOS servers you rent, a VPS or cloud instance on any provider. Covers install, OpenTofu, agenix secrets, ingress and services. Plain module edits use nix-layout.
+description: Provisions, secures and deploys rented NixOS servers, a VPS or cloud instance on any provider — install, OpenTofu, agenix secrets, ingress and services. Plain module edits go to nix-layout.
 allowed-tools: Read Grep Glob Edit Write Bash(nix:*) Bash(tofu:*) Bash(git status:*) Bash(git diff:*) Bash(git log:*) Bash(getent:*) Bash(ssh-keyscan:*) Bash(dig:*)
 disable-model-invocation: false
 metadata:

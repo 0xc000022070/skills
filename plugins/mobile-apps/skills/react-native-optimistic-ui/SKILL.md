@@ -1,6 +1,6 @@
 ---
 name: react-native-optimistic-ui
-description: Build, review, or debug optimistic UI flows in React Native and Expo apps. Use when implementing mutations that update the UI before server confirmation, adding rollback/retry behavior, handling temporary IDs, wiring TanStack Query or Apollo Client optimistic updates, testing race/error states, or fixing stale cache/list/detail synchronization after mobile network failures.
+description: Builds, reviews and debugs optimistic UI in React Native and Expo — rollback, retry, temporary IDs, TanStack Query, Apollo or RTK Query updates. Use for mutations that update the UI before the server confirms, or stale lists and caches after network failures.
 allowed-tools: Read Grep Glob Edit Write
 disable-model-invocation: false
 metadata:

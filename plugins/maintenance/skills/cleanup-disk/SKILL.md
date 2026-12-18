@@ -1,6 +1,6 @@
 ---
 name: cleanup-disk
-description: Free disk space on a Linux or macOS machine, local or over ssh, and stop what filled it. Detects the OS, filesystem, Nix and toolchains, reads existing cleanup automation, separates rebuildable data from data that needs approval, checks for live users, and proves the gain. Use when a disk is full or nearly full, or when asked to free space, clean up a computer, or explain what is eating storage.
+description: Frees disk space on Linux, macOS and Nix machines, local or over ssh, and stops what filled it. Deletes only rebuildable data without asking and proves the gain. Use when a disk is full or when asked what is eating storage.
 argument-hint: "[host]"
 allowed-tools: Read Grep Glob Bash(df:*) Bash(du:*)
 disable-model-invocation: false

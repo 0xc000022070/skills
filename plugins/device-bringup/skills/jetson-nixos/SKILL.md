@@ -1,6 +1,6 @@
 ---
 name: jetson-nixos
-description: Run NixOS on NVIDIA Jetson boards (Orin first, Tegra in general) via jetpack-nixos — cross-built aarch64 installer images, JetPack version against QSPI firmware, disko installs to NVMe, and a console when HDMI shows nothing. Use for Jetson installer builds, JetPack or EDK2 firmware problems, a board that boots partway or answers on no port, and lockouts.
+description: Runs NixOS on NVIDIA Jetson boards via jetpack-nixos — aarch64 installer images, JetPack against QSPI firmware, disko installs to NVMe, serial console. Use for Jetson installers, EDK2 firmware, a board that boots partway or answers on no port, and lockouts.
 allowed-tools: Read Grep Glob Edit Write Bash(nix:*) Bash(lsusb:*) Bash(lsblk:*) Bash(sha256sum:*) Bash(efibootmgr:*) Bash(dmesg:*) Bash(free:*) Bash(df:*)
 disable-model-invocation: false
 metadata:

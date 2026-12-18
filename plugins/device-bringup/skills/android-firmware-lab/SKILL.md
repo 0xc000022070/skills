@@ -1,7 +1,8 @@
 ---
 name: android-firmware-lab
-description: Inspect, build, patch, boot and recover Android firmware — kernels, boot and init_boot images, vbmeta, ROMs, recoveries, device trees and root (Magisk, KernelSU, APatch). Use for adb/fastboot work, GKI/KMI and AVB/A/B questions, kernel or AOSP builds, bootloops, TWRP or custom ROM bring-up, and a bricked device that needs a SoC download mode.
-allowed-tools: Read Grep Glob Bash(adb:*) Bash(file:*) Bash(sha256sum:*) Bash(python3:*)
+description: Inspects, builds, patches, boots and recovers Android firmware — kernels, boot and init_boot images, vbmeta, ROMs, recoveries and root (Magisk, KernelSU, APatch). Use for adb/fastboot, GKI, AVB, A/B, AOSP builds, bootloops, TWRP or a bricked device.
+allowed-tools: Read Grep Glob Bash(adb:*) Bash(file:*) Bash(sha256sum:*) Bash("${CLAUDE_SKILL_DIR}/scripts/host-preflight.sh" *) Bash("${CLAUDE_SKILL_DIR}/scripts/collect-device-profile.sh" *) Bash("${CLAUDE_SKILL_DIR}/scripts/inspect-image.py" *) Bash("${CLAUDE_SKILL_DIR}/scripts/audit-recovery-tree.py" *) Bash("${CLAUDE_SKILL_DIR}/scripts/compare-boot-images.py" *) Bash("${CLAUDE_SKILL_DIR}/scripts/observe-recovery-boot.sh" *)
+disable-model-invocation: false
 metadata:
   author: Luis Quiñones
   version: "1.4.0"
@@ -12,11 +13,13 @@ metadata:
 
 Treat every device as a concrete hardware/firmware tuple. Do not infer compatibility from a retail model name or Android version alone.
 
+Skill dir: `${CLAUDE_SKILL_DIR}`; references write it as `<skill-dir>`.
+
 ## Start every device task
 
 1. Read [references/device-profile.md](references/device-profile.md).
-2. Run `scripts/host-preflight.sh`.
-3. If Android boots with authorized ADB, run `scripts/collect-device-profile.sh > device-profile.txt`.
+2. Run `"${CLAUDE_SKILL_DIR}/scripts/host-preflight.sh"`.
+3. If Android boots with authorized ADB, run `"${CLAUDE_SKILL_DIR}/scripts/collect-device-profile.sh" > device-profile.txt`.
 4. Record exact codename, SKU/region, build fingerprint, security patch, bootloader/baseband revisions, SoC, kernel release, boot header generation, slot scheme, dynamic partitions, verified-boot state, and available recovery artifacts.
 5. Classify requested action as inspect, build, temporary boot, flash, root, ROM bring-up, debug, or recover.
 6. Load only references named by the routing table.
@@ -76,7 +79,7 @@ Never substitute `fastboot boot` for proof of persistent compatibility. Some boo
 Run:
 
 ```sh
-python3 scripts/inspect-image.py path/to/image.img --pretty
+"${CLAUDE_SKILL_DIR}/scripts/inspect-image.py" path/to/image.img --pretty
 file path/to/image.img
 sha256sum path/to/image.img
 ```
@@ -86,8 +89,8 @@ Use dedicated upstream tools when available: `unpack_bootimg`, `magiskboot`, `av
 For recovery work, audit the tree and compare every candidate against exact stock:
 
 ```sh
-python3 scripts/audit-recovery-tree.py path/to/device-tree --expected codename --pretty
-python3 scripts/compare-boot-images.py stock.img candidate.img --partition-size SIZE --pretty
+"${CLAUDE_SKILL_DIR}/scripts/audit-recovery-tree.py" path/to/device-tree --expected codename --pretty
+"${CLAUDE_SKILL_DIR}/scripts/compare-boot-images.py" stock.img candidate.img --partition-size SIZE --pretty
 ```
 
 Preserve originals. Write derived artifacts to a separate lab directory. Never repack over the only stock copy.

@@ -1,6 +1,6 @@
 ---
 name: nix-triage
-description: Diagnose a pasted Nix build failure or eval warning, name the failing derivation and what pulls it in, and pick a fix without running the build. Use when the user pastes a Nix error.
+description: Diagnoses a pasted Nix build failure or eval warning, names the failing derivation and what pulls it in, and picks a fix without running the build. Use when the user pastes a Nix error.
 allowed-tools: Read Grep Glob Edit Bash(nix:*) Bash(nix-store:*) Bash(gh:*) Bash(git log:*)
 disable-model-invocation: false
 metadata:

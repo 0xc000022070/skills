@@ -1,6 +1,6 @@
 ---
 name: qa-fleet
-description: Run a multi-device QA round on a mobile app with one subagent tester per emulator or simulator, driven through the `phone` CLI. Covers sizing the fleet to the host's memory, an isolated QA backend, a restore script that survives host reboots, one charter per tester, scripted cross-device scenes, evidence and resume checkpoints, crash triage, fix verification, a consolidated repro file, teardown, and turning flows that pass into Maestro scripts. Use when asked to QA, bug-bash or dogfood an app across several devices or platforms, before a store release, or to resume or tear down an interrupted QA round.
+description: Runs a QA round on a mobile app with one subagent tester per emulator or simulator through the phone CLI, from fleet sizing to crash triage, repro file and Maestro flows. Use to QA, bug-bash or dogfood an app across devices, before a store release, or to resume or tear down a round.
 allowed-tools: Read Grep Glob Edit Write Agent Bash(phone:*)
 disable-model-invocation: false
 metadata:

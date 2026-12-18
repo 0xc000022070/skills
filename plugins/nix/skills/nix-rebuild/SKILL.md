@@ -1,6 +1,6 @@
 ---
 name: nix-rebuild
-description: Deploy a Nix change to a local or remote NixOS or nix-darwin host and prove it is live. Use when asked to rebuild, switch or deploy.
+description: Deploys a Nix change to a local or remote NixOS or nix-darwin host and proves it is live. Use when asked to rebuild, switch or deploy.
 allowed-tools: Read Grep Glob Bash(nix:*) Bash(git status:*) Bash(git diff:*) Bash(readlink:*) Bash(systemctl:*)
 disable-model-invocation: false
 metadata:

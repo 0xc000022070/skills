@@ -1,6 +1,6 @@
 ---
 name: nix-layout
-description: Where Nix code goes and how it is written, for system configs and for flakes inside software repos. Use when adding a package, module, host, script or flake.
+description: Decides where Nix code goes and how it is written, in system configs and in flakes inside software repos. Use when adding a package, module, host, script or flake.
 allowed-tools: Read Grep Glob Edit Write
 disable-model-invocation: false
 metadata:
