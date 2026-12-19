@@ -20,6 +20,9 @@
     "go-modules",
     "supply-chain",
     "advisories",
-    "upgrades"
+    "upgrades",
+    "dart",
+    "flutter",
+    "pub"
   ]
 }

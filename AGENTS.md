@@ -28,7 +28,7 @@ Plugins:
 - `device-bringup` — Android firmware, Mobile NixOS ports, Jetson.
 - `nix` — Nix layout, patches, rebuilds, triage, upgrades, and NixOS servers.
 - `zen-browser` — Zen Browser internals and its flake.
-- `deps` — dependency cost and upgrades across JS, Rust and Go.
+- `deps` — dependency cost and upgrades across JS, Rust, Go and Dart.
 - `maintenance` — disk cleanup on Linux, macOS and Nix machines.
 - `sunat` — a natural person's taxes at SUNAT (Peru).
 - `scripting` — when to script in Perl, shell or another tool, and how to keep it maintainable.
