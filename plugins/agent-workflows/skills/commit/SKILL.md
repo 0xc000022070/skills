@@ -27,8 +27,9 @@ If the lines above show raw commands instead of output, run them first.
 1. Read full hunks with `git diff --staged` and `git diff` for the files you will commit.
 2. Inspect relevant untracked files before staging them.
 3. Read `git log --oneline -5` to learn the repository's commit-message convention. In a repository with no commits yet it fails; use the default convention below.
-4. If `.gitmodules` exists, inspect `git submodule status --recursive` and treat submodule pointer changes as explicit changes.
-5. Stop with `Nothing to commit.` when the worktree contains no changes.
+4. Read `git log -5 -- <paths>` for the files you will commit. If the change reverts, replaces or works around an earlier commit, cite that hash in the body and say what changed since.
+5. If `.gitmodules` exists, inspect `git submodule status --recursive` and treat submodule pointer changes as explicit changes.
+6. Stop with `Nothing to commit.` when the worktree contains no changes.
 
 ## Group
 
@@ -44,6 +45,7 @@ If the lines above show raw commands instead of output, run them first.
 - Use an imperative, present-tense subject no longer than 72 characters.
 - Use a scope only when it clarifies the affected area or the user requested one.
 - Add a concise body only for non-obvious reasoning or constraints. Describe what changed in the subject; reserve the body for useful context.
+- A removal, revert, replacement, version pin or workaround requires a body: what was tried, what failed, and when it can be dropped. Take the reason from the session, the code or the history. If it is unknown, ask; when asking is impossible, leave it out. Never invent one.
 - Never use em dashes. Use a comma, a colon, parentheses, or a new sentence.
 - Never add `Co-Authored-By`, `Claude-Session`, "Generated with" lines, session links, or any agent attribution.
 - Ensure the message matches only the staged diff.
