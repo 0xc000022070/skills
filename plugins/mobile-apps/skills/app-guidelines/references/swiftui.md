@@ -1,0 +1,19 @@
+# SwiftUI
+
+The names to use, and to search for. A match in a search is a lead, not a
+finding: open the screen to confirm.
+
+- **Name, role, state:** `accessibilityLabel`, `accessibilityAddTraits`. Look
+  for `onTapGesture` where a `Button` belongs.
+- **Announce a change:** `AccessibilityNotification.Announcement` (iOS 17).
+- **Text size blocked by:** `.font(.system(size:))`, `dynamicTypeSize`, a fixed
+  `frame(height:)` around text.
+- **Text cut or shrunk by:** `lineLimit`, `minimumScaleFactor`.
+- **Reduced motion:** `accessibilityReduceMotion` in the environment.
+- **Action above the keyboard:** `safeAreaInset(edge: .bottom)`.
+- **Keyboard key:** `submitLabel` with `onSubmit` and `@FocusState`. Number and
+  phone pads have no return key.
+- **Autofill:** `textContentType`.
+- **Kept after the app is killed:** `@SceneStorage`, for the open screen and
+  each typed field, never a password.
+- **Guard a swipe down:** `interactiveDismissDisabled`.

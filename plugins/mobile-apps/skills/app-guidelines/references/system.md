@@ -11,18 +11,12 @@ and launch.
   Android 16, `onBackPressed` is no longer called on Android 16 devices.
 - Coming back from another app, a lock or a long pause returns to the same
   place with the same content. Test with the process killed.
+- Text typed in a form survives the system closing the app in the background,
+  except passwords. Only when neither the platform nor the app can keep
+  it, say so in the report.
 - Rotating, folding and resizing keep the place, the scroll and the text.
 - A deep link or notification opens its exact target, and back from there goes
   somewhere sensible.
-
-| Platform | Kept after the process is killed | Stopping back or a swipe down |
-| --- | --- | --- |
-| Compose | `rememberSaveable`, `SavedStateHandle`; plain `remember` is lost on rotation too | `BackHandler`, `PredictiveBackHandler` |
-| Android Views | `onSaveInstanceState`, `SavedStateHandle` | `OnBackPressedCallback` |
-| SwiftUI | `@SceneStorage`, for small values that are not sensitive | `interactiveDismissDisabled` |
-| UIKit | `stateRestorationActivity(for:)` | `isModalInPresentation` |
-| Flutter | `RestorationMixin` | `PopScope` |
-| React Native | saved by the app or its navigation library | `BackHandler`, and the navigation library's own guard |
 
 A long draft goes to the app's own storage on every platform.
 

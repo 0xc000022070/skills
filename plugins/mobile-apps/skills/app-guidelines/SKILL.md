@@ -23,11 +23,19 @@ two designs both pass, taste decides.
 | Any screen or control | [accessibility.md](references/accessibility.md) |
 | Text, buttons, fields, a form, anything typed | [text-and-forms.md](references/text-and-forms.md) |
 | Back, permissions, notifications, saved state, screen sizes | [system.md](references/system.md) |
-| Accounts, payments, user content, tracking, a release or a listing | [stores.md](references/stores.md) |
+| A store release or listing, payments, tracking, user or AI content, deleting an account | [stores.md](references/stores.md) |
+
+Then read the one file for what the screen is built with, which names the APIs
+behind these rules: [compose.md](references/compose.md),
+[android-views.md](references/android-views.md),
+[swiftui.md](references/swiftui.md), [uikit.md](references/uikit.md),
+[flutter.md](references/flutter.md),
+[react-native.md](references/react-native.md) or [web.md](references/web.md).
+Leave the others closed.
 
 For a small change, check the screen it touches. For an audit or a release,
-read all four and go through the app's main tasks: first launch, sign in, the
-main job, purchase, settings.
+read all four topics and go through the app's main tasks: first launch, sign
+in, the main job, purchase, settings.
 
 ## 2. Check on the running app
 

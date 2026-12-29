@@ -1,7 +1,6 @@
 # Accessibility
 
-Contents: Seeing it, Touching it, Hearing it, Moving and timing, Signing in,
-Where to look in code.
+Contents: Seeing it, Touching it, Hearing it, Moving and timing, Signing in.
 
 ## Seeing it
 
@@ -59,25 +58,6 @@ Where to look in code.
 - Paste, password managers and one-time code autofill work in every sign-in
   field. No puzzle or memory test is the only way in.
 - The same thing is not asked twice in one flow. Fill it in or offer it.
-
-## Where to look in code
-
-| | Names, roles, states | Scaling blocked | Reduced motion |
-| --- | --- | --- | --- |
-| React Native | `accessibilityLabel`, `accessibilityRole`, `accessibilityState` | `allowFontScaling={false}`, `maxFontSizeMultiplier` | `AccessibilityInfo`, `useReducedMotion` |
-| Flutter | `Semantics`, `semanticLabel`, bare `GestureDetector` | `TextScaler.noScaling` | `MediaQuery.disableAnimationsOf` |
-| Compose | `contentDescription`, `Modifier.semantics`, `stateDescription`; `clickable` without a `role` | text sized in `dp` | the system animator scale |
-| Android Views | `android:contentDescription`, `labelFor`, `stateDescription` | `textSize` in `dp` | the system animator scale |
-| SwiftUI | `accessibilityLabel`, `accessibilityAddTraits`, bare `onTapGesture` | `.font(.system(size:))`, `dynamicTypeSize` | `accessibilityReduceMotion` |
-| UIKit | `accessibilityLabel`, `accessibilityTraits`, bare gesture recognizers | fonts without `adjustsFontForContentSizeCategory` | `UIAccessibility.isReduceMotionEnabled` |
-| Web | real `button` and `label`, `aria-*` | `user-scalable=no`, text in `px` | `prefers-reduced-motion` |
-
-To announce a change: `liveRegion` in Compose and Flutter semantics,
-`accessibilityLiveRegion` in Views and in React Native on Android,
-`AccessibilityNotification.Announcement` in SwiftUI (iOS 17),
-`UIAccessibility.post` in UIKit, `role="status"` on the web.
-
-A count of these is a lead, not a finding. Open the screen to confirm.
 
 Sources: [WCAG 2.2](https://www.w3.org/TR/WCAG22/),
 [WCAG applied to mobile apps](https://www.w3.org/TR/wcag2mobile-22/),
