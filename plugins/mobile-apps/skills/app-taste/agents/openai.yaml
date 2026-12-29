@@ -1,0 +1,4 @@
+interface:
+  display_name: "App Taste"
+  short_description: "Design, redesign or critique app screens from the running app, with a visual board before code"
+  default_prompt: "Use $app-taste to redesign this app screen and show a before and after."

@@ -24,7 +24,7 @@ plugins/
 Plugins:
 
 - `agent-workflows` — git, agent supervision and orchestration, decision review, adversarial tests.
-- `mobile-apps` — Android and React Native app development and QA.
+- `mobile-apps` — app interface design, and Android and React Native development and QA.
 - `device-bringup` — Android firmware, Mobile NixOS ports, Jetson.
 - `nix` — Nix layout, patches, rebuilds, triage, upgrades, and NixOS servers.
 - `zen-browser` — Zen Browser internals and its flake.
