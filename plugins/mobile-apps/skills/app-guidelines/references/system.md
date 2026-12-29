@@ -15,6 +15,17 @@ and launch.
 - A deep link or notification opens its exact target, and back from there goes
   somewhere sensible.
 
+| Platform | Kept after the process is killed | Stopping back or a swipe down |
+| --- | --- | --- |
+| Compose | `rememberSaveable`, `SavedStateHandle`; plain `remember` is lost on rotation too | `BackHandler`, `PredictiveBackHandler` |
+| Android Views | `onSaveInstanceState`, `SavedStateHandle` | `OnBackPressedCallback` |
+| SwiftUI | `@SceneStorage`, for small values that are not sensitive | `interactiveDismissDisabled` |
+| UIKit | `stateRestorationActivity(for:)` | `isModalInPresentation` |
+| Flutter | `RestorationMixin` | `PopScope` |
+| React Native | saved by the app or its navigation library | `BackHandler`, and the navigation library's own guard |
+
+A long draft goes to the app's own storage on every platform.
+
 ## Edges and sizes
 
 - Nothing essential sits under a notch, system bar, home indicator or

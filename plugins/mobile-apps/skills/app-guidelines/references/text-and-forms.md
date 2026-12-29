@@ -33,9 +33,10 @@ length:
 Leave room for other languages: a label of up to 10 characters can double or
 triple when translated.
 
-**Check:** search for `numberOfLines`, `maxLines`, `TextOverflow`, `lineLimit`
-and `text-overflow`, and ask of each whether the app wrote that text. Then look
-at the longest value on the smallest screen.
+**Check:** search for `numberOfLines`, `maxLines`, `TextOverflow`, `lineLimit`,
+`ellipsize` and `text-overflow`, and ask of each whether the app wrote that
+text. `minimumScaleFactor`, `adjustsFontSizeToFitWidth` and `autoSizeText`
+shrink the font. Then look at the longest value on the smallest screen.
 
 ## The main action
 
@@ -57,6 +58,7 @@ at the longest value on the smallest screen.
 | SwiftUI | `safeAreaInset(edge: .bottom)`; `submitLabel` with `onSubmit` and `@FocusState` |
 | UIKit | constrain to `keyboardLayoutGuide` |
 | Compose | `imePadding()` on the bar; `ImeAction.Next` and `Done` |
+| Android Views | pad by `WindowInsetsCompat.Type.ime()`; `imeOptions` |
 | Flutter | `resizeToAvoidBottomInset`, or pad by `viewInsets.bottom`; `textInputAction` |
 | React Native | `KeyboardStickyView` from `react-native-keyboard-controller` if installed, else `KeyboardAvoidingView`; `returnKeyType` |
 | Web | `interactive-widget=resizes-content` or `visualViewport`; `enterkeyhint` |
@@ -75,6 +77,10 @@ ignores the fix made for pages.
   phone, either decimal separator. Clean it, do not reject it.
 - Format rules are shown before typing, not only after a mistake.
 - Passwords can be shown.
+
+The autofill type is `textContentType` in SwiftUI and UIKit, `contentType` in
+Compose semantics, `android:autofillHints` in Views, `autofillHints` in Flutter,
+`autoComplete` in React Native and `autocomplete` on the web.
 
 ## Errors in a form
 
