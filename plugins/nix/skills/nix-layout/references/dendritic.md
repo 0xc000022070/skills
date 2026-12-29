@@ -15,7 +15,8 @@ modules/<class>/profiles/<name>.nix  a bundle of features
 modules/<class>/features/<name>.nix  one concern
 modules/options/<class>/<name>.nix   custom option declarations
 pkgs/<name>/, pkgs/third-party/<name>/
-overlays/, secrets/
+overlays/nixpkgs.nix                 overrides and patch wiring
+secrets/
 ```
 
 `<class>` is `nixos`, `darwin` or `home`; the module key is `nixos`,

@@ -29,7 +29,7 @@ fix it without running the build: a full build can take 30 minutes.
    - **Bump** the one input that carries the fix (`nix flake update <input>`).
    - **Patch** a small code issue: the `nix-patch` skill.
    - **Override** a hash mismatch, a flaky test (`doCheck = false`) or a missing
-     flag, in the repo's overlay.
+     flag, in the repo's overlay (path: the `nix-layout` skill).
    - **Comment out** the package with `# until <issue/PR> is fixed`, only when
      nothing uses it.
 5. Eval warnings: find the source with `--show-trace`. Fix it in this repo or

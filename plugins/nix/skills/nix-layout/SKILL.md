@@ -17,6 +17,11 @@ In an existing repo, its own layout wins. Fill gaps with this skill. Never move
 files the task did not ask to move. The repo's `AGENTS.md` or `CLAUDE.md`
 outranks this skill.
 
+One misplaced file is not a layout. If the task touches it, name the mismatch
+and the path it belongs at. If the task is to bring the repo in line with these
+conventions, check where each file lives as well as what it contains, and move
+what is misplaced.
+
 ## Pick the layout, then read one reference
 
 | The repo has | Layout | Read |
@@ -24,6 +29,7 @@ outranks this skill.
 | separate system and home trees, a standalone `homeConfigurations` output | split config | [split-config.md](references/split-config.md) |
 | `flake-parts` and files declaring `flake.modules.<class>.<name>` | dendritic | [dendritic.md](references/dendritic.md) |
 | a `flake.nix` in a repo about some software | project flake | [project-flake.md](references/project-flake.md) |
+| hosts built with plain `nixosSystem` or `darwinSystem` from a flat `configuration.nix`, home-manager as a module | flat host config | keep it flat: `modules/<name>.nix`, `overlays/nixpkgs.nix`, `pkgs/<name>/` |
 | no `flake.nix` (channels, npins, `default.nix`) | non-flake | keep it; the rules below still apply |
 
 A new host repo is dendritic. A new flake in a software repo is a project flake.
@@ -41,7 +47,10 @@ Take the first rung that works:
 
 1. nixpkgs has the package or a module (`services.<name>`): use it.
 2. Configure it through the module's options.
-3. Bump a version, fix a hash or skip checks with an attribute override in the overlay.
+3. Bump a version, fix a hash or skip checks with an attribute override in the
+   overlay: `overlays/nixpkgs.nix` in any host config, the overlay in
+   `flake.nix` or `nix/package.nix` in a project flake. A module may import
+   that file into `nixpkgs.overlays`; it does not define overrides itself.
 4. Change behavior with a `.patch` file (the `nix-patch` skill).
 5. Not in nixpkgs: package it under `pkgs/third-party/<name>`.
 6. Own software: `pkgs/<name>/`, self-contained, its modules inside it.

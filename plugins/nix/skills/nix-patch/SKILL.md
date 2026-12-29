@@ -18,7 +18,7 @@ a wrapper, not a vendored package.
 
 | Layout (see `nix-layout`) | Patch | Wiring |
 |---|---|---|
-| system config | `overlays/patches/<pkg>/<intent>.patch` | `overlays/nixpkgs.nix` |
+| host config (split, dendritic or flat) | `overlays/patches/<pkg>/<intent>.patch` | `overlays/nixpkgs.nix` |
 | project flake | `nix/patches/<pkg>/<intent>.patch` | the overlay in `flake.nix` or `nix/package.nix` |
 
 - The file name states what the patch makes the program do
@@ -47,4 +47,5 @@ a wrapper, not a vendored package.
 ## Not this skill
 
 A version bump, a hash fix or a disabled check is an attribute override, with no
-patch file.
+patch file. It still goes in the wiring file from the table above, not in a
+module.

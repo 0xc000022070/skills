@@ -24,4 +24,5 @@ lib/, secrets/
   An overlay patch then applies on every consumer; never copy it into them.
 - The system switch does not deploy home. Say which deploy a change needs (the
   `nix-rebuild` skill).
-- Do not copy this split into small repos.
+- Do not copy the system/home split into small repos. `overlays/` and `pkgs/`
+  keep the same paths there.
