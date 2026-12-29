@@ -5,7 +5,7 @@ allowed-tools: Read Grep Glob Edit Write
 disable-model-invocation: false
 metadata:
   author: Luis Quiñones
-  version: "1.0.0"
+  version: "1.1.0"
   category: design
 ---
 
@@ -16,9 +16,12 @@ here means they find what they came for at a glance, the same thing looks and
 works the same everywhere, and the app could not be mistaken for another one.
 
 The user's words win over this skill, then the project's own design rules
-(`DESIGN.md`, a spec, a design-system skill), then what follows. The floor in
-[craft.md](references/craft.md) is the exception: raise a conflict with it
-instead of silently breaking it.
+(`DESIGN.md`, a spec, a design-system skill), then what follows.
+
+This skill covers choices with many good answers. Rules that pass or fail
+(accessibility, cut-off text, the keyboard, back, permissions, stores) live in
+the `app-guidelines` skill. Load it too before building or reviewing a screen,
+and raise a conflict with it instead of silently breaking it.
 
 ## 1. Look before drawing
 
@@ -69,8 +72,8 @@ Say so when a reference was read about and not seen.
 ## 5. Design
 
 Read [craft.md](references/craft.md) for anything visual,
-[behaviour.md](references/behaviour.md) for states, forms, modals, errors and
-feedback, and [platforms.md](references/platforms.md) for the target platform.
+[behaviour.md](references/behaviour.md) for states, form structure, modals,
+errors and feedback, and [platforms.md](references/platforms.md) for the target platform.
 
 Show it before building it whenever the layout, navigation or visual language
 changes: a board as described in [redesign.md](references/redesign.md), with
@@ -82,10 +85,9 @@ existing ones cannot cover.
 
 ## 6. Prove it and report
 
-Capture the result where it runs, at the smallest supported size, with large
-text, with the longest real content, with the keyboard open if there is a
-field, and in each theme. Look at every capture and fix what is wrong before
-showing it.
+Capture the result where it runs, in the states `app-guidelines` lists:
+smallest size, large text, longest content, keyboard open, each theme. Look at
+every capture and fix what is wrong before showing it.
 
 Report, in this order:
 

@@ -15,7 +15,7 @@
     {
       "name": "mobile-apps",
       "source": "./plugins/mobile-apps",
-      "description": "App interface design, and Android and React Native development: CameraX + MediaPipe, Rust cores via UniFFI, optimistic UI, and multi-device QA rounds.",
+      "description": "App interface design and guidelines, and Android and React Native development: CameraX + MediaPipe, Rust cores via UniFFI, optimistic UI, and multi-device QA rounds.",
       "category": "development"
     },
     {

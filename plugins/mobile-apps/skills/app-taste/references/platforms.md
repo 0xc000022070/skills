@@ -11,27 +11,20 @@ habits, not style.
 
 ## iOS
 
-- Tab bar for the top sections, push for depth, sheets for short tasks. The
-  edge swipe back always works.
+- Tab bar for the top sections, push for depth, sheets for short tasks.
 - Use one tab bar. A custom one with the native background still behind it is
   a common defect.
-- Respect safe areas and Dynamic Type. Test on the smallest supported phone
-  and the largest.
 
 ## Android
 
-- System back, including the predictive gesture, closes the keyboard, then the
-  top layer, then goes up.
-- Draw edge to edge and handle the insets for the status bar, the navigation
-  bar in both gesture and button modes, and the keyboard.
-- Provide adaptive and monochrome app icons, and check them on a real launcher.
+- Content draws edge to edge behind the bars. Decide what passes under them.
+- The app icon also has to read as a plain one-colour shape.
 - Design for a mid-range phone. Smoothness there is part of the look.
 
 ## Tablets, foldables and resized windows
 
 Change the structure when there is room: list and detail side by side,
-navigation on the side. Stretching the phone layout wastes the space. Folding
-or resizing keeps the person's place and their typed text.
+navigation on the side. Stretching the phone layout wastes the space.
 
 ## Desktop and web apps
 

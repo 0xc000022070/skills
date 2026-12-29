@@ -1,6 +1,6 @@
 # Behaviour
 
-Contents: Feedback, Loading, Errors, Page or modal, Forms and keyboard,
+Contents: Feedback, Loading, Errors, Page or modal, Shape of a form,
 Placement of actions, Long work, Empty and extreme content.
 
 ## Feedback
@@ -44,17 +44,31 @@ Placement of actions, Long work, Empty and extreme content.
 - No step in between when there is one sensible next thing: "Attach" opens the
   picker, not a menu that opens the picker.
 - When a flow has steps, earlier choices stay visible and editable.
-- System back closes the top layer first and never loses typed data.
 
-## Forms and keyboard
+## Shape of a form
 
-- Design the screen with the keyboard open; that is how it is used. The
-  focused field and the way forward both stay visible.
-- When the next step is not typing, dismiss the keyboard.
-- Buttons do not jump when the keyboard or its toolbar appears.
-- Use the right keyboard type, autofill and return key action.
-- A visible label stays after typing starts. A placeholder is not a label.
-- Validate when leaving a field, not on every key.
+Decide how the questions are spread before drawing fields. First drop every
+field that can be guessed, read from the phone, or asked later.
+
+| Shape | Good for |
+| --- | --- |
+| One question per screen | A first time or rare task: sign up, a request, a setup. Questions that need thought, or whose answer changes what comes next |
+| A few related fields together | Things known as one: name and surname, an address, a card |
+| All on one page | Short forms, forms people repeat every day, and editing something that exists |
+
+With one question per screen:
+
+- The question is the title, in plain words, with the field already focused
+  and the keyboard up. The main button stays right above it.
+- A choice moves on with one tap. Typing moves on with the button or the
+  keyboard's own key.
+- Going back is easy and keeps every answer. How much is left is visible.
+- A last screen shows all the answers, each editable without redoing the rest.
+- Do not page a form someone fills in many times a day. It gets slower.
+
+With several fields on a page, the main button still stays in view while
+typing, and the hardest question does not come first. When the next step is
+not typing, dismiss the keyboard.
 
 ## Placement of actions
 

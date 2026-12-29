@@ -1,0 +1,4 @@
+interface:
+  display_name: "App Guidelines"
+  short_description: "Check an app against accessibility, text, form, platform and store rules that pass or fail"
+  default_prompt: "Use $app-guidelines to check this app before release and list what blocks it."

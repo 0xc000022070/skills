@@ -1,23 +1,7 @@
 # Craft
 
-Contents: Floor, Hierarchy and density, Consistency, Icons, Colour, Type,
-Motion, Words, Defaults to refuse.
-
-## Floor
-
-- Touch targets are at least 44pt on iOS and 48dp on Android, and do not
-  overlap. Pointer targets are at least 24px.
-- Text contrast is 4.5:1, large text and meaningful icons 3:1, in every theme.
-  Measure it; do not estimate it.
-- Text follows the system size. At the largest sizes the layout reflows and
-  loses nothing essential.
-- Nothing essential sits under a notch, system bar, home indicator or keyboard.
-- Every control has a name, role and state for a screen reader. An icon-only
-  button has a label.
-- State is never carried by colour alone. A gesture always has a visible
-  alternative.
-- Reduced motion is respected.
-- No invented numbers, people, reviews or logos.
+Contents: Hierarchy and density, Consistency, Icons, Colour, Type, Motion,
+Words, Too much text in one place, Defaults to refuse.
 
 ## Hierarchy and density
 
@@ -104,6 +88,25 @@ Icons carry an app's identity, and they are judged harder than anything else.
 - The words on the screen match the title that led to it. A delete button does
   not belong inside "Edit".
 - Remove text the screen already shows.
+- Never show invented numbers, people, reviews or logos as if they were real.
+
+## Too much text in one place
+
+Text that does not fit is a sign that one spot has too many jobs. Decide what
+the spot is for before touching its size.
+
+- **A button carries one verb and its object**, up to about three words. The
+  price, the count, the condition or the warning goes in a line beside it, not
+  inside it: "Pay" under a large total, not "Pay 1,240.00 to Ana with Visa".
+- **A row answers one question**: which one is this? Name first, then the one
+  or two facts people compare. The rest is on the detail.
+- **A title names, a line under it explains.** Do not make one do both.
+- **Several labels fighting for a line** means too many choices at one level.
+  Merge, group or move the rare ones before shrinking any.
+- **A value and its label** may not both be needed. "Expires in 3 days" needs
+  no "Expiry date:" before it.
+- Write the real words early, in the longest language. A layout drawn around
+  "Title" breaks on the first real one.
 
 ## Defaults to refuse
 
