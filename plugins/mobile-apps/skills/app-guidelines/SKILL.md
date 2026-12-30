@@ -5,7 +5,7 @@ allowed-tools: Read Grep Glob Edit Write
 disable-model-invocation: false
 metadata:
   author: Luis Quiñones
-  version: "1.0.0"
+  version: "1.1.0"
   category: design
 ---
 
@@ -43,7 +43,8 @@ Code shows a label exists; only the app shows that it helps. Capture each
 screen in the states that break things:
 
 1. The largest system text size, on the smallest supported screen.
-2. The keyboard open, on the first field and on the last one.
+2. The keyboard open, on the first field and on the last one. Look at the top
+   of the capture as well as the bottom: back and the title are whole.
 3. The longest real content, and the longest supported language.
 4. Each theme, with contrast measured.
 5. The screen reader on, going through one main task from start to end.

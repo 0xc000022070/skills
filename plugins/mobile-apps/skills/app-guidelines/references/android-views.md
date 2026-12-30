@@ -12,6 +12,9 @@ finding: open the screen to confirm.
   `autoSizeTextType`.
 - **Reduced motion:** the system animator scale.
 - **Action above the keyboard:** pad by `WindowInsetsCompat.Type.ime()`.
+- **Bar that stays:** a `MaterialToolbar` outside the `NestedScrollView`, padded
+  by the status bar inset. Look for a back button or a title inside the scroll
+  view.
 - **Keyboard key:** `imeOptions` with `actionNext` and `actionDone`.
 - **Autofill:** `android:autofillHints`.
 - **Kept after the process is killed:** `onSaveInstanceState` or

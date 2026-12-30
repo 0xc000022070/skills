@@ -11,6 +11,9 @@ finding: open the screen to confirm.
 - **Text cut or shrunk by:** `lineLimit`, `minimumScaleFactor`.
 - **Reduced motion:** `accessibilityReduceMotion` in the environment.
 - **Action above the keyboard:** `safeAreaInset(edge: .bottom)`.
+- **Bar that stays:** `navigationTitle` and `toolbar` in a `NavigationStack`,
+  which collapse a large title by themselves. Look for a hand-made back button
+  or a title `Text` inside the `ScrollView`.
 - **Keyboard key:** `submitLabel` with `onSubmit` and `@FocusState`. Number and
   phone pads have no return key.
 - **Autofill:** `textContentType`.

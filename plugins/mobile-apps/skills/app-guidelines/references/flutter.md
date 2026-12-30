@@ -11,6 +11,8 @@ finding: open the screen to confirm.
 - **Reduced motion:** `MediaQuery.disableAnimationsOf`.
 - **Action above the keyboard:** `resizeToAvoidBottomInset`, or pad by
   `viewInsets.bottom`.
+- **Bar that stays:** `Scaffold.appBar`, or `SliverAppBar` with `pinned: true`.
+  Look for a back button or a title inside the scroll view.
 - **Keyboard key:** `textInputAction` with `onSubmitted`.
 - **Autofill:** `autofillHints` inside an `AutofillGroup`.
 - **Kept after the process is killed:** `RestorationMixin`. It does nothing

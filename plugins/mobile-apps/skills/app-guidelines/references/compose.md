@@ -11,6 +11,9 @@ finding: open the screen to confirm.
 - **Reduced motion:** the system animator scale.
 - **Action above the keyboard:** `imePadding()` on the bar, in an edge-to-edge
   activity.
+- **Bar that stays:** `TopAppBar` in the `topBar` of a `Scaffold`, with
+  `pinnedScrollBehavior()` for a form. Look for a back button or a title inside
+  the `verticalScroll` column.
 - **Keyboard key:** `ImeAction.Next` and `Done` with `KeyboardActions`.
 - **Autofill:** `contentType` in semantics, such as `ContentType.NewPassword`.
 - **Kept after the process is killed:** `rememberSaveable` or

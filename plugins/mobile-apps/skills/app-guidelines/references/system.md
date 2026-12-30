@@ -24,12 +24,16 @@ A long draft goes to the app's own storage on every platform.
 
 - Nothing essential sits under a notch, system bar, home indicator or
   keyboard. The last item of a list scrolls clear of any fixed bar.
+- On any screen that scrolls, back stays reachable and content disappears
+  under a bar with a ground or an edge effect, not at a bare line below the
+  clock.
 - Android 16 as target means edge to edge with no way out. Check the
   navigation bar in both gesture and button modes.
 - Every action exists in both orientations and both fold states. Large screens
   do not get a letterboxed phone, and lines of text stay under about 75
   characters.
 - Light and dark both work, including web views, the splash and system bars.
+- The clock and battery are readable on every screen's ground.
 
 ## Permissions
 

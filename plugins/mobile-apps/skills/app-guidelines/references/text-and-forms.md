@@ -1,7 +1,7 @@
 # Text and forms
 
-Contents: Text that does not fit, The main action, Typing, Errors in a form,
-Nothing typed is lost.
+Contents: Text that does not fit, The main action, What scrolls and what stays,
+Typing, Errors in a form, Nothing typed is lost.
 
 ## Text that does not fit
 
@@ -43,8 +43,8 @@ on the smallest screen.
   **while the keyboard is open**. Nobody should close the keyboard to go on.
 - It sits right above the keyboard, or at the top where the platform does
   that. It moves with the keyboard, without a jump or a gap.
-- It never covers the field in use, its error or its hint. The form scrolls so
-  the field stays in the space that is left.
+- It never covers or touches the field in use, its label, its error or its
+  hint. Leave the form's normal gap between them.
 - The keyboard's own key helps too: Next goes to the next field, and Done or
   Send on the last one does the same as the button. It does not replace the
   button: many people never notice it, and number pads often lack it.
@@ -56,10 +56,37 @@ on the smallest screen.
 phone. A sheet or modal with a field needs its own check, since it often
 ignores the fix made for pages.
 
+## What scrolls and what stays
+
+A form screen has three parts, and only the middle one scrolls:
+
+1. **Top bar**, fixed: back or close, and the title. It is a sibling of the
+   scrolling part, never its first child.
+2. **Fields**, scrolling between the other two.
+3. **Main action**, fixed above the keyboard.
+
+- Back and the title stay whole with the keyboard open, on every field. A
+  large title may collapse into the bar. It is never cut in half and never
+  gone.
+- Nothing scrolls into view under the clock. The bar has a ground of its own
+  that reaches the top edge of the screen.
+- Scroll by the least that shows the field with its label and hint. A line of
+  text is not left sliced under the bar when the scroll comes to rest by
+  itself.
+- If the three parts do not fit at the largest text size, shorten the top bar
+  to back and a small title before anything else. Text around the field gives
+  way next. The action stays.
+
+**Check:** in every keyboard capture, read the top 100 points: back is there
+and can be tapped, the title is whole, the clock is readable and nothing is
+drawn behind it.
+
 ## Typing
 
 - Every field has a label that stays after typing starts. A placeholder is not
   a label.
+- The field in use is marked by more than the cursor: a thicker or coloured
+  border.
 - Each field asks for the right keyboard (email, number, decimal, phone),
   autofill type and capitalisation. No autocorrect on emails, codes or names.
 - Accept what people type or paste: spaces in a card number, a prefix on a

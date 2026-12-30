@@ -10,8 +10,12 @@ finding: open the screen to confirm.
   `adjustsFontForContentSizeCategory`, a fixed height constraint around text.
 - **Text cut or shrunk by:** `numberOfLines`, `lineBreakMode`,
   `adjustsFontSizeToFitWidth`.
+- **Icon stretched at large text:** a symbol in a `UIButton` or `UIImageView`
+  with a fixed width. Use `scaleAspectFit` and let the width grow.
 - **Reduced motion:** `UIAccessibility.isReduceMotionEnabled`.
 - **Action above the keyboard:** constrain it to `keyboardLayoutGuide`.
+- **Bar that stays:** `navigationItem` in a `UINavigationController`. Look for a
+  back button or a title label inside the `UIScrollView`.
 - **Keyboard key:** `returnKeyType` with `textFieldShouldReturn`. Number and
   phone pads have no return key.
 - **Autofill:** `textContentType`.
