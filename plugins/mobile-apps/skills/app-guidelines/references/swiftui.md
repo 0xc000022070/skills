@@ -10,7 +10,10 @@ finding: open the screen to confirm.
   `frame(height:)` around text.
 - **Text cut or shrunk by:** `lineLimit`, `minimumScaleFactor`.
 - **Reduced motion:** `accessibilityReduceMotion` in the environment.
-- **Action above the keyboard:** `safeAreaInset(edge: .bottom)`.
+- **Action above the keyboard:** `safeAreaInset(edge: .bottom)`, with a
+  `spacing` so it does not touch the field. By itself the scroll stops at the
+  text being typed: when focus changes, bring the label, field and hint into
+  view together with `ScrollViewReader`.
 - **Bar that stays:** `navigationTitle` and `toolbar` in a `NavigationStack`,
   which collapse a large title by themselves. Look for a hand-made back button
   or a title `Text` inside the `ScrollView`.

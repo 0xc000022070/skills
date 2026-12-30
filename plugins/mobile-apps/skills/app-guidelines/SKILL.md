@@ -5,7 +5,7 @@ allowed-tools: Read Grep Glob Edit Write
 disable-model-invocation: false
 metadata:
   author: Luis Quiñones
-  version: "1.1.0"
+  version: "1.1.1"
   category: design
 ---
 
