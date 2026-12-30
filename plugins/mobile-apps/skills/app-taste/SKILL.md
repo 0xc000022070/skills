@@ -5,7 +5,7 @@ allowed-tools: Read Grep Glob Edit Write
 disable-model-invocation: false
 metadata:
   author: Luis Quiñones
-  version: "2.0.0"
+  version: "2.1.0"
   category: design
 ---
 
@@ -30,35 +30,74 @@ Write down, in one line each:
 
 ## Its own face
 
-The layout is ordinary; the character comes from five decisions made once,
-each with a reason from this product, and kept on every screen:
+Most of the screen is ordinary rows. What makes it this product and no other is
+five decisions and, when the product offers one, a signature. Choose them once
+and keep them on every screen.
+
+First name the look anyone would give this kind of app: near-black with a pale
+blue button for developer tools, white with one bright button for money, green
+for health. Then leave it in at least two of the five decisions, for a reason
+that comes from this product, its name, its place or its people:
 
 - **ground**: light or dark, by where and when it is used. White, near-black or
   a neutral with a trace of tint; never a pastel or a saturated field;
-- **accent**: a colour this product can own, spent on a few small places;
+- **accent**: a colour this product can own, spent on the signature, the main
+  action and little else. Write three from different parts of the colour wheel,
+  each taken from a real thing in this product's world, and drop the first.
+  Deep teal on pale grey is where this lands when the reason is weak;
 - **type**: one family with a voice that suits it, two weights;
 - **shape**: square, soft or round, for marks, buttons and fields alike;
 - **grouping**: open rows with hairlines, rows with only air between them, one
   surface per group, a timeline, columns. Take the one that shows how these
   things relate. Open rows come before cards.
 
-White cards on pale grey with a blue button is what comes out when nobody
-decided. Two products side by side should not pass for the same app. Character
-never comes from decoration: no blobs, patterns, mascots or props taking room.
+**The signature** is one shape that carries the main facts and that a rival
+could not reuse. Look for it in the name, in the object the product replaces,
+or in how its things relate: a whole cut into shares, a line with stops, a rack
+with empty slots. Write three candidates and keep the one that passes all of
+these:
 
-If the product has a central fact with a form of its own (a route has stops, a
-week has days), show it small, inside a row or the header, where it says more
-than the words would.
+- it does a job the list does not: it replaces rows or text, or is the list. If
+  the rows below already say the same, the rows win and it goes;
+- a newcomer reads it in a second. Names and figures sit on the parts
+  themselves, a state is also said in a word, and nothing has to be matched to
+  a legend, a thickness or a date further down;
+- it takes one place, at most a quarter of the first screen, and comes back in
+  a smaller form on the others;
+- it still works with one item, with twelve, with a long name, and when one
+  value is far larger than the rest. Parts never cover each other.
+
+Often none passes: a plain list of payments or messages is already the best
+form. Then leave it out and let the real logos, the type and the grouping carry
+the character.
+Everything around it stays quiet: no blobs, patterns, mascots or props that
+carry no fact.
+
+## The first screen is a summary
+
+It answers the opening question and shows what needs the person. It is not
+every field of every item.
+
+- What needs them gets its story in one or two lines, and its buttons.
+- What runs well gets its name and the one fact that changes. Its folder,
+  owner, tool or category waits in the detail, unless two rows would be
+  confused without it.
+- What is finished, settled, idle or offline goes last, with only a name and
+  a figure, or folds into one line for the group.
+- Count the pieces of text in each row. A row that needs nothing has three at
+  most. A word that repeats down the list moves to the heading or goes.
 
 ## Space follows work
 
 - Give an element the height its job deserves. A title, a brand, a date, a
   total nobody acts on: one line. The list people came for: the rest.
-- A usual row is 52 to 64 points: a mark, a one-line title, one quiet line of
-  detail, one value or state at the right edge. Six to nine things should be
+- A usual row is 52 to 64 points: a mark, a one-line title, one value or state
+  at the right edge, and a quiet line of detail only when it changes what the
+  person does. Six to nine things should be
   readable without scrolling when there are that many.
 - Rank with shade and weight before size: titles in full-strength text, details
-  in grey, old or finished things in a fainter grey. At most one size jump, for
+  in grey, old or finished things in a fainter grey. Even the faintest text
+  keeps 4.5 to 1 against what is behind it. At most one size jump, for
   a figure that is the reason to open the app, and no more than twice the size
   of a row title.
 - Empty space separates groups. Space left over inside a card or a header is
@@ -89,7 +128,7 @@ than the words would.
 ## Colour
 
 - Colour covers a few per cent of the screen: marks, a state dot or word, the
-  one filled button. No coloured panels, banners or headers.
+  one filled button, the signature. No coloured panels, banners or headers.
 - One accent for what can be pressed, and a small fixed set for state: red
   only for failed, overdue or destroying; amber for waiting on the person;
   green for done or running well.
