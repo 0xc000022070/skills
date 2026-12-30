@@ -5,7 +5,7 @@ allowed-tools: Read Grep Glob Edit Write
 disable-model-invocation: false
 metadata:
   author: Luis Quiñones
-  version: "2.1.0"
+  version: "2.2.0"
   category: design
 ---
 
@@ -25,6 +25,10 @@ Write down, in one line each:
 - the question the person opens this screen with, and the row or number that
   answers it;
 - the one thing that needs them now, if there is one;
+- the kind of screen people already know for this job, from two or three apps
+  that do it well: a dated list for payments, a route with the next stop open,
+  a conversation with a box to answer for anyone who works for you, person or
+  program. Keep that skeleton; what makes this app its own goes inside it;
 - the things on the screen, and what tells each from its neighbour in half a
   second.
 
@@ -40,11 +44,15 @@ for health. Then leave it in at least two of the five decisions, for a reason
 that comes from this product, its name, its place or its people:
 
 - **ground**: light or dark, by where and when it is used. White, near-black or
-  a neutral with a trace of tint; never a pastel or a saturated field;
-- **accent**: a colour this product can own, spent on the signature, the main
-  action and little else. Write three from different parts of the colour wheel,
-  each taken from a real thing in this product's world, and drop the first.
-  Deep teal on pale grey is where this lands when the reason is weak;
+  a plain grey, with no tint you could name; never a pastel or a saturated
+  field;
+- **accent**: none, to begin with. Links, the selected item, the cursor, lines
+  and the filled main button are ink: near-black on a light ground, near-white
+  on a dark one. Colour then comes from what is really there: logos, pictures,
+  faces and states. Add one only when the client has a brand colour, or when
+  anyone who hears what the app is for would name that colour unprompted; a
+  reason you had to build does not count. A terminal, a list of bills or an
+  inbox has none. Keep it off buttons, and small;
 - **type**: one family with a voice that suits it, two weights;
 - **shape**: square, soft or round, for marks, buttons and fields alike;
 - **grouping**: open rows with hairlines, rows with only air between them, one
@@ -67,11 +75,23 @@ these:
 - it still works with one item, with twelve, with a long name, and when one
   value is far larger than the rest. Parts never cover each other.
 
+Leave the known marks alone: people keep their face or initials in a plain
+circle, companies their logo, tools their icon. The signature never becomes the
+shape of every avatar. A line may join only things that follow one another,
+such as stops, hours or steps. Rows that merely share a group, such as bills
+from one account or jobs on one computer, get a heading and no line.
+
+Four things are not a signature. A plain figure dressed as an object, such as
+digits on flip tiles or a total inside a pipe, says no more than the figure. A
+small symbol for a state that a word already gives, such as an open switch for
+"waiting", is one more thing to learn. An illustrated scene, such as a vehicle
+on a road, takes the room of the work. An ornamental edge, such as a wavy cut
+between two shares, makes people look for a meaning it does not have.
+
 Often none passes: a plain list of payments or messages is already the best
 form. Then leave it out and let the real logos, the type and the grouping carry
-the character.
-Everything around it stays quiet: no blobs, patterns, mascots or props that
-carry no fact.
+the character. Everything around it stays quiet: no blobs, patterns, mascots or
+props that carry no fact.
 
 ## The first screen is a summary
 
@@ -93,16 +113,21 @@ every field of every item.
   total nobody acts on: one line. The list people came for: the rest.
 - A usual row is 52 to 64 points: a mark, a one-line title, one value or state
   at the right edge, and a quiet line of detail only when it changes what the
-  person does. Six to nine things should be
-  readable without scrolling when there are that many.
+  person does. Six to nine things should be readable without scrolling when
+  there are that many.
+- Figures of the same kind share one column at the right edge.
+- When money leaves from more than one account, group it by account, each with
+  its name and total at the top, so the person sees what each one needs.
+- A row about a physical thing shows a picture of that thing, recognisable at
+  row size. A number alone makes people open it to find out.
 - Rank with shade and weight before size: titles in full-strength text, details
   in grey, old or finished things in a fainter grey. Even the faintest text
   keeps 4.5 to 1 against what is behind it. At most one size jump, for
   a figure that is the reason to open the app, and no more than twice the size
   of a row title.
 - Empty space separates groups. Space left over inside a card or a header is
-  waste. Parts stay together from the top; spare space goes below them, never
-  as a hole in the middle.
+  waste. Parts stay together from the top; spare space goes below them, never as
+  a hole in the middle.
 
 ## Told apart at a glance
 
@@ -127,11 +152,11 @@ every field of every item.
 
 ## Colour
 
-- Colour covers a few per cent of the screen: marks, a state dot or word, the
-  one filled button, the signature. No coloured panels, banners or headers.
-- One accent for what can be pressed, and a small fixed set for state: red
-  only for failed, overdue or destroying; amber for waiting on the person;
-  green for done or running well.
+- Colour covers a few per cent of the screen: real logos and pictures, a state
+  dot or word, the signature. No coloured buttons, panels, banners or headers.
+- An accent only if the product has one, and a small fixed set for state: red
+  only for failed, overdue or destroying; amber for waiting on the person; green
+  for done or running well.
 - The normal state is quiet. Only the exception gets a coloured label.
 - Separate surfaces by a slight step in background, not by outlines plus
   shadows plus fills.
@@ -148,8 +173,9 @@ every field of every item.
   that needs an answer comes first, says in plain words what is asked, and
   carries its answer buttons right there. It wins by place, full-strength text
   and the only filled button on the screen, while the rest steps back.
-- In a form, what is already filled is compact, and the step being done now is
-  open and obviously next.
+- In a form, every field makes sense for what is chosen above it. Hide or rename
+  the ones that do not. What is already filled is compact, and the step being
+  done now is open and obviously next.
 
 ## Finish
 
