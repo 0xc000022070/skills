@@ -11,7 +11,8 @@ finding: open the screen to confirm.
 - **Text cut or shrunk by:** `numberOfLines`, `lineBreakMode`,
   `adjustsFontSizeToFitWidth`.
 - **Icon stretched at large text:** a symbol in a `UIButton` or `UIImageView`
-  with a fixed width. Use `scaleAspectFit` and let the width grow.
+  with a fixed width. Use `scaleAspectFit`, let the width grow, and keep the
+  field's side padding so the icon does not touch the border.
 - **Reduced motion:** `UIAccessibility.isReduceMotionEnabled`.
 - **Action above the keyboard:** constrain it to `keyboardLayoutGuide`.
 - **Bar that stays:** `navigationItem` in a `UINavigationController`. Look for a
